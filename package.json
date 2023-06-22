@@ -1,0 +1,22 @@
+{
+  "name": "gell-schedule",
+  "version": "0.0.1",
+  "description": "gell baced approach to time based scheduling",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha --recursive"
+  },
+  "keywords": [
+    "gell",
+    "schedule",
+    "calendar"
+  ],
+  "author": "Daniel Gay",
+  "license": "ISC",
+  "dependencies": {
+    "date-fns": "^2.30.0",
+    "gell": "^1.14.0",
+    "gell-session": "^1.0.0",
+    "lodash": "^4.17.21"
+  }
+}

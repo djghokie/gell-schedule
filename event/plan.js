@@ -1,0 +1,33 @@
+/**
+ * WIP: initiate a scheduling session
+ * 	- this might be renamed "initiate"
+ */
+
+const assert = require('assert');
+
+const { materialize } = require('gell-session/domain/session');
+
+exports.action = async function(event) {
+	assert(event, 'event is required');
+
+	const { deps, userId } = event;
+	assert(deps, 'deps must be associated with event');
+	assert(userId, 'userId is required');
+
+	const { $persist } = await deps.resolve('$persist');
+
+	const plan_ = materialize();
+	plan_.set('initiatorId', userId);
+
+	/**
+	 * WIP: this should initiate a planning Session
+	 * 	- there should be some attribute that is set to "INITIATOR" (or SCHEDULE#INITIATOR)
+	 * 		- "role"?
+	 * 		- "stereotype"?
+	 */
+
+	await $persist.next(plan_);
+	// await $persist.return();
+
+	return plan_;
+}
