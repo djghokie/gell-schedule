@@ -1,48 +1,35 @@
 const assert = require('assert');
-const _ = require('lodash');
-
-const { DependencyContainer } = require('gell');
 
 const plan = require('../../event/plan');
 
-const persist = require('../persist');
-
 describe('plan event', function() {
-	let event, items;
+	let event;
 
 	describe('action', function() {
 		beforeEach(function() {
-			items = [];
-
-			const $persist = persist(items);
-			$persist.next();
-
 			event = {
 				userId: 'dan',
-				deps: new DependencyContainer({
-					$persist
-				}),
+				deps: this.deps
 			}
 		})
 
 		it('returns session', async function() {
 			const plan_ = await plan.action(event);
-			// const plan$ = await plan.action(event);
 
 			const plan$ = plan_.snapshot();
 
 			assert(plan$.id);
 			assert(plan$.initiatedTs);
 			assert.strictEqual(plan$.initiatorId, 'dan');
+			assert(plan$.template);
 		})
 
 		it('saves session', async function() {
-			// const plan_ = await plan.action(event);
 			await plan.action(event);
 
-			assert.strictEqual(items.length, 1);
+			assert.strictEqual(this.store.items.length, 1);
 
-			const plan$ = items[0];
+			const plan$ = this.store.lastSaved;
 
 			assert(plan$.id);
 			assert(plan$.initiatedTs);

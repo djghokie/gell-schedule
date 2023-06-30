@@ -20,6 +20,19 @@ exports.action = async function(event) {
 	plan_.set('initiatorId', userId);
 
 	/**
+	 * WIP: still hammering out the concept of a template
+	 * 	- where would it be created?
+	 * 	- should it be associated with the plan?
+	 * 	- maybe the plan IS the template
+	 */
+	plan_.set('template', {
+		title: "Future Tutoring Session",
+		// duration: oneHour(),
+		duration: 1000*60*60,
+		type: "entheon#tutoring#virtual",  // WIP: spitballing here
+	});
+
+	/**
 	 * WIP: this should initiate a planning Session
 	 * 	- there should be some attribute that is set to "INITIATOR" (or SCHEDULE#INITIATOR)
 	 * 		- "role"?
