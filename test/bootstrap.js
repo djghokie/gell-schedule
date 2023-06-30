@@ -9,6 +9,8 @@ process.env.VEHICLE_CALENDAR_ID='foo';
 
 const { DependencyContainer } = require('gell');
 
+const { dependencies: storeDependencies} = require('./store');
+
 // const storeF = require('../ut/store');
 
 exports.mochaGlobalSetup = z => {
@@ -20,10 +22,11 @@ exports.mochaGlobalTeardown = z => {
 }
 
 function setupContext() {
-	// const store = storeF();
-
 	// this.logger = logger;
-	// this.store = store;
+
+	const { store, $lookup, $persist } = storeDependencies();
+
+	this.store = store;
 
 	this.deps = new DependencyContainer({
 		// logger,
@@ -32,7 +35,8 @@ function setupContext() {
 			send: z => Promise.resolve()
 		},
 
-		// store,
+		$lookup,
+		$persist
 	});
 }
 

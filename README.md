@@ -47,6 +47,12 @@
 
 * part of this effort should be a better approach to testing and simulation
 
+## Concepts
+
+* template
+    * used to create scheduled events
+	* basis for recurring events
+
 ## Use Cases
 
 _or are these REALMs_?
