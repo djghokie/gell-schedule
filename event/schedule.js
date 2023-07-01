@@ -24,22 +24,15 @@ async function cl_session() {}
 async function ei_session() {}
 
 /**
- * WIP: how would this work?
+ * WIP: how do you deal with time zones?
+ * 	- in a calendaring app like Google Calendar, a time zone is associated with the event
+ * 		- not sure this makes sense here
+ * 	- seems like time zone should be somehow associated with the resource (invitee)
+ * 		- or more appropriately the location of the resource
+ * 
+ * @param {*} event 
+ * @returns 
  */
-async function psuedo() {
-	const event_ = new State();
-
-	event_.set('startTs', Date.now());
-
-	/**
-	 * WIP: how do you deal with time zones?
-	 * 	- in a calendaring app like Google Calendar, a time zone is associated with the event
-	 * 		- not sure this makes sense here
-	 * 	- seems like time zone should be somehow associated with the resource (invitee)
-	 * 		- or more appropriately the location of the resource
-	 */
-}
-
 exports.action = async function(event) {
 	assert(event, 'event is required');
 
@@ -53,8 +46,17 @@ exports.action = async function(event) {
 	assert(_.isNumber(startTs), 'startTs is required');
 	assert(planId, 'planId is required');
 
-	// WIP: TEMP
-	const { plan$, template$ } = event;
+	const { $lookup } = await deps.resolve('$lookup');
+
+	const plan$ = await $lookup.next({ id: planId }).value;
+
+	/**
+	 * WIP: where does the template come from?
+	 * 	- could be associated with the plan somehow
+	 * 	- could be passed in as part of params?
+	 */
+
+	let template$ = _.get(source, 'template') || plan$.template;
 
 	assert(plan$, 'plan session not found');
 	assert(template$, 'catalog does not define template (id=?)');
@@ -69,16 +71,7 @@ exports.action = async function(event) {
 	 * 	- conforms to date-fns interval
 	 * 	- assumption: all scheduled events have an associated plan
 	 * 		- or maybe a parent event?
-
-	return {
-		planId,
-		start: startTs,
-		end: startTs + duration,
-		title,
-		type
-	}
 	 */
-
 	const event_ = materialize();
 
 	event_.set('planId', planId);

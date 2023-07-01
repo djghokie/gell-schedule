@@ -1,17 +1,23 @@
 const assert = require('assert');
 
+const user = require('../../gell-event/user');
+
 const schedule = require('../../event/schedule');
 
 describe('schedule event', function() {
 	let event;
 
 	describe('action', function() {
-		let startTs, plan$, template$;
+		let startTs, plan_, template$;
 
-		beforeEach(function() {
-			plan$ = {
-				id: 'unittest-plan'
-			};
+		beforeEach(async function() {
+			const $user = user('dan', this.deps);
+			$user.next().value;
+
+			plan_ = await $user.next({ name: 'plan' }).value;
+
+console.debug('######', plan_.snapshot());
+
 			template$ = {
 				title: "Future Tutoring Session",
 				// duration: oneHour(),
@@ -21,15 +27,14 @@ describe('schedule event', function() {
 			startTs = Date.UTC(2024, 8, 23, 15, 30);
 
 			event = {
-				deps: {},
+				deps: this.deps,
 				source: {
 					params: {
-						planId: plan$.id,
+						planId: plan_.id,
 						startTs,
 					}
 				},
 
-				plan$,  // WIP: TEMP
 				template$  // WIP: TEMP
 			}
 		})
@@ -39,7 +44,7 @@ describe('schedule event', function() {
 
 			const event$ = event_.snapshot();
 
-			assert.strictEqual(event$.planId, plan$.id);
+			assert.strictEqual(event$.planId, plan_.id);
 			assert.strictEqual(event$.start, startTs);
 			assert.strictEqual(event$.end, Date.UTC(2024, 8, 23, 16, 30));
 			assert.strictEqual(event$.title, "Future Tutoring Session");
