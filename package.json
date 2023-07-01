@@ -18,5 +18,8 @@
     "gell": "^1.14.0",
     "gell-session": "^1.0.0",
     "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "gell-runtime": "^0.4.0"
   }
 }

@@ -27,7 +27,7 @@ function* user(userId, deps) {
 	}
 
 	const [$dispatcher] = init(dispatcher(catalog));
-	const userDeps = deps.branch({ $dispatcher, logger: console });
+	const userDeps = deps.branch({ $dispatcher });
 
 	let args = yield;
 
