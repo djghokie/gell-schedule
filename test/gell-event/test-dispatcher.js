@@ -12,7 +12,8 @@ describe('event dispatcher', function() {
 		catalog = {
 			noop: z => {},
 			gello: z => 'gello world!',
-			echo: event => event.message
+			echo: event => event.message,
+			concat: ({ one, two }) => one + two
 		}
 
 		event = {};
@@ -124,10 +125,42 @@ describe('event dispatcher', function() {
 		})
 
 		it('returns message', function() {
-
 			const message = $dispatcher.next({ name: 'echo', event }).value;
 
 			assert.strictEqual(message, 'gello!');
+		})
+	})
+
+	describe('consecutive actions', function() {
+		let $dispatcher;
+
+		beforeEach(function() {
+			[$dispatcher] = init(dispatcher(catalog));
+		})
+
+		it('returns message', function() {
+			const message1 = $dispatcher.next({ name: 'echo', event: { message: 'foo' } }).value;
+			const message2 = $dispatcher.next({ name: 'gello' }).value;
+
+			assert.strictEqual(message1, 'foo');
+			assert.strictEqual(message2, 'gello world!');
+		})
+	})
+
+	/**
+	 * WIP: see dispatcher documentation for more
+	 */
+	describe.skip('arguments', function() {
+		let $dispatcher;
+
+		beforeEach(function() {
+			[$dispatcher] = init(dispatcher(catalog));
+		})
+
+		it('supports multiple', function() {
+			const message = $dispatcher.next({ name: 'concat', one: 'gello', two: ' dummy!' }).value;
+
+			assert.strictEqual(message, 'gello dummy!');
 		})
 	})
 })

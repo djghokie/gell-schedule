@@ -5,18 +5,19 @@ const { State } = require('gell');
 /**
  * Dispatch events to event handlers
  * 
- * WIP: this might be a more generalized concept
- * 	- put in gell?
- * 	- doesn't necessarily have to be events
+ * WIP: support for multiple arguments to handler (generic dispatcher)
+ * 	- currently only supports a single "event" argument
+ * 	- this implementation is not a "generic" dispatcher
+ * 	- future implementations could support multiple arguments passed as array
  * 
  * WIP: other implementations probably exist
+ * 	- gell/sequence/router
  * 	- gell-runtime/sequence/dispatcher
  * 	- gell-aws-dynamodb/stream/dispatcher
  * 	- ei-ws/metrics/dispatcher
  * 	- ei-ws/metrics/dispatcher-alt
- * 	- gell/sequence/router
  * 	- gell-job/cli
- * 	- express-message package has been used in the past
+ * 
  */
 function* dispatcher(catalog) {
 	assert(catalog, 'catalog is required');
@@ -24,15 +25,11 @@ function* dispatcher(catalog) {
 	let arg = yield new State();
 
 	function dispatch({ name, event }) {
-		// assert(arg, 'must pass event to next()');
-
-		// const { name } = event;
-
-		assert(name, 'event must provide name');
+		assert(name, 'must provide catalog name');
 
 		const handler = catalog[name];
 
-		assert(handler, `catalog does not define event (name=${name})`);
+		assert(handler, `catalog does not define handler (name=${name})`);
 
 		return handler(event);
 	}
@@ -44,10 +41,10 @@ function* dispatcher(catalog) {
 		 * 	- with catching, caller would have to test the return value
 		 */
 		try {
-			yield dispatch(arg === undefined ? {} : arg);
+			arg = yield dispatch(arg === undefined ? {} : arg);
 		} catch (e) {
 			// TODO: this should probably yield a custom "DispatcherError" or similar
-			yield e;
+			arg = yield e;
 		}
 	}
 }

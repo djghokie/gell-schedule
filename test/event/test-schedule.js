@@ -16,8 +16,6 @@ describe('schedule event', function() {
 
 			plan_ = await $user.next({ name: 'plan' }).value;
 
-console.debug('######', plan_.snapshot());
-
 			template$ = {
 				title: "Future Tutoring Session",
 				// duration: oneHour(),

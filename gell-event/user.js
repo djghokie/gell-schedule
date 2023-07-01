@@ -27,12 +27,14 @@ function* user(userId, deps) {
 	}
 
 	const [$dispatcher] = init(dispatcher(catalog));
-	const userDeps = deps.branch({ $dispatcher });
+	const userDeps = deps.branch({ $dispatcher, logger: console });
 
 	let args = yield;
 
 	async function dispatch(name, event) {
-		const { $dispatcher } = await userDeps.resolve('$dispatcher');
+		const { logger, $dispatcher } = await userDeps.resolve('logger', '$dispatcher');
+
+		logger.info(`dispatching action (name=${name})`);
 
 		const ret = $dispatcher.next({ name, event }).value;
 
