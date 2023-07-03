@@ -15,8 +15,9 @@
   "license": "ISC",
   "dependencies": {
     "date-fns": "^2.30.0",
-    "gell": "^1.14.0",
-    "gell-session": "^1.0.0",
+    "date-fns-tz": "^2.0.0",
+    "gell": "1.15.0",
+    "gell-session": "1.1.0",
     "lodash": "^4.17.21"
   },
   "devDependencies": {

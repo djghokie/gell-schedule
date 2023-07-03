@@ -52,6 +52,10 @@
 * template
     * used to create scheduled events
 	* basis for recurring events
+* invitation
+    * used to associate people and resources to a scheduled event
+	* is a Session that captures the timeline of the invitation process
+	    * ...
 
 ## Use Cases
 

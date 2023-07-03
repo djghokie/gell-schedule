@@ -74,7 +74,7 @@ class TransientStore {
 		let item_ = yield;
 	
 		while (true) {
-			const item$ = item_.snapshot('dynamodb');
+			const item$ = item_.snapshot ? item_.snapshot('dynamodb') : item_;
 
 			this.items.push(item$);
 
