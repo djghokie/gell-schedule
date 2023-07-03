@@ -34,5 +34,19 @@ describe('invite event', function() {
 			assert(invitation$.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
 		})
+
+		it('saves invitation context', async function() {
+			event.source.params.context = {
+				name: 'Suburban',
+				capacity: 6
+			}
+
+			await invite.action(event);
+
+			const invitation$ = this.store.lastSaved;
+
+			assert.strictEqual(invitation$.name, 'Suburban');
+			assert.strictEqual(invitation$.capacity, 6);
+		})
 	})
 })

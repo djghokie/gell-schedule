@@ -3,13 +3,28 @@ const assert = require('assert');
 const plan = require('../../event/plan');
 
 describe('plan event', function() {
-	let event;
+	let event, template;
+
+	beforeEach(function() {
+		template = {
+			title: "Future Tutoring Session",
+			// duration: oneHour(),
+			duration: 1000*60*60,
+			type: "entheon#tutoring#virtual",  // WIP: spitballing here
+		}
+	})
+	
 
 	describe('action', function() {
 		beforeEach(function() {
 			event = {
 				userId: 'dan',
-				deps: this.deps
+				deps: this.deps,
+				source: {
+					params: {
+						template
+					}
+				}
 			}
 		})
 

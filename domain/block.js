@@ -92,6 +92,9 @@ class TimeBlock extends State {
 	 * 		- attributes would be added to ScheduleDate
 	 * 		- nothing existed for ts (as opposed to ScheduleDate) attributes
 	 * 
+	 * WIP
+	 * 	- this is problematic if you snapshot from a perspective other than a valid time zone
+	 * 
 	 * @param {*} name 
 	 * @param {*} tsAttribute 
 	 * @param {*} spec 
@@ -102,7 +105,7 @@ class TimeBlock extends State {
 			let ts = this.get(tsAttribute);
 	
 			let zoned = timeZone ? utcToZonedTime(ts, timeZone) : new Date(ts);
-	
+
 			return format(zoned, spec);
 		});
 	}

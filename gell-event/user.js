@@ -1,6 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
+const { State } = require('gell');
 const { init } = require('gell/future');
 
 const dispatcher = require('./dispatcher');
@@ -29,7 +30,7 @@ function* user(userId, deps) {
 	const [$dispatcher] = init(dispatcher(catalog));
 	const userDeps = deps.branch({ $dispatcher });
 
-	let args = yield;
+	let args = yield new State();
 
 	async function dispatch(name, event) {
 		const { logger, $dispatcher } = await userDeps.resolve('logger', '$dispatcher');
