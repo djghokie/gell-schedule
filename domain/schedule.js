@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { TimeBlock } = require('gell-schedule/domain/block');
+const { TimeBlock } = require('./block');
 
 const isWithinInterval = require('date-fns/isWithinInterval');
 const max = require('date-fns/max');

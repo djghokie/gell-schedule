@@ -1,8 +1,8 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const Schedule  = require('gell-schedule/domain/schedule');
-const { TimeBlock } = require('gell-schedule/domain/block');
+const Schedule  = require('./schedule');
+const { TimeBlock } = require('./block');
 
 const add = require('date-fns/add');
 const sub = require('date-fns/sub');
