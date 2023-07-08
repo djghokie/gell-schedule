@@ -26,7 +26,7 @@ exports.action = async function(event) {
 	const context = _.get(source, "params.context");
 	if (context !== undefined) materialize.all(context, invitation_);
 
-	await $persist.next(invitation_);
+	await $persist.next(invitation_).value;
 
 	return invitation_;
 }

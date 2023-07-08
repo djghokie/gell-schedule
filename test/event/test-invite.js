@@ -1,5 +1,9 @@
 const assert = require('assert');
 
+const { DependencyContainer } = require('gell');
+const { init } = require('gell/future');
+const put = require('gell-aws-dynamodb/mock/put');
+
 const invite = require('../../event/invite');
 
 describe('invite event', function() {
@@ -47,6 +51,22 @@ describe('invite event', function() {
 
 			assert.strictEqual(invitation$.name, 'Suburban');
 			assert.strictEqual(invitation$.capacity, 6);
+		})
+
+		it('fails if persist call fails', function() {
+			let items = [];
+			const [$persist] = init(put(items, 'foo'));
+
+			event.deps = new DependencyContainer({
+				$persist
+			});
+
+			event.source.params.context = {
+				name: 'Suburban',
+				capacity: 6
+			}
+
+			return assert.rejects(z => invite.action(event));
 		})
 	})
 })

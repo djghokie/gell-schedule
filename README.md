@@ -1,6 +1,6 @@
 # gell-schedule
 
-* see `gell-session/domain/CONFERENCE.md` for overlap with `gell-session` conference abstractiob
+* see `gell-session/domain/CONFERENCE.md` for overlap with `gell-session` conference abstraction
 
 ## Brainstorm
 

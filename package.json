@@ -22,6 +22,7 @@
     "lodash": "^4.17.21"
   },
   "devDependencies": {
+    "gell-aws-dynamodb": "^0.18.0",
     "gell-runtime": "^0.4.0"
   }
 }

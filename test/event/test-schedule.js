@@ -8,8 +8,6 @@ const user = require('gell-event/user');
 const plan = require('../../event/plan');
 const schedule = require('../../event/schedule');
 
-// const schedule = require('../../event/schedule');
-
 describe('schedule event', function() {
 	let event;
 
