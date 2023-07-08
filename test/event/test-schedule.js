@@ -1,8 +1,14 @@
 const assert = require('assert');
 
-const user = require('../../gell-event/user');
+const { init } = require('gell/future');
 
+const dispatcher = require('gell-event/dispatcher');
+const user = require('gell-event/user');
+
+const plan = require('../../event/plan');
 const schedule = require('../../event/schedule');
+
+// const schedule = require('../../event/schedule');
 
 describe('schedule event', function() {
 	let event;
@@ -11,7 +17,9 @@ describe('schedule event', function() {
 		let startTs, plan_, template$;
 
 		beforeEach(async function() {
-			const $user = user('dan', this.deps);
+			const [$dispatcher] = init(dispatcher({ plan: plan.action }));
+
+			const $user = user('dan', this.deps.branch({ $dispatcher }));
 			$user.next().value;
 
 			plan_ = await $user.next({ name: 'plan' }).value;

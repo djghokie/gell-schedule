@@ -18,7 +18,7 @@ describe('plan event', function() {
 	describe('action', function() {
 		beforeEach(function() {
 			event = {
-				userId: 'dan',
+				user: { id: 'dan'},
 				deps: this.deps,
 				source: {
 					params: {
