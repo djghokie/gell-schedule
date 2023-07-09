@@ -7,12 +7,10 @@ const session = require('gell-session/domain/session');
  */
 function materialize(invitation$={}) {
 	const invitation_ = session.materialize(invitation$);
-
 	invitation_.set('realm', 'SCHEDULE');
-	invitation_.set('type', 'INVITATION');
-	// invitation_.set('status', invitation$.status || 'DRAFT');
-
-	invitation_.set('updatedTs', invitation$.updatedTs || invitation_.get('initiatedTs'));
+	invitation_.set('type', invitation$.type || 'INVITATION');
+	invitation_.set('status', invitation$.status || 'INVITED');
+	invitation_.set('conferenceId', invitation$.conferenceId);
 
 	return invitation_;
 }

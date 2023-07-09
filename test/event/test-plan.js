@@ -52,6 +52,7 @@ describe('plan event', function() {
 
 			assert(plan$.id);
 			assert.strictEqual(plan$.parentId, '1000');
+			assert.strictEqual(plan$.conferenceId, plan$.id);
 			assert(plan$.initiatedTs);
 			assert(plan$.updatedTs);
 			assert.strictEqual(plan$.initiatorId, 'dan');

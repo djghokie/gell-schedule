@@ -50,6 +50,8 @@ exports.action = async function(event) {
 		template
 	});
 
+	plan_.set('conferenceId', plan_.id);
+
 	/**
 	 * WIP: this should initiate a planning Session
 	 * 	- there should be some attribute that is set to "INITIATOR" (or SCHEDULE#INITIATOR)

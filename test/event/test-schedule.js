@@ -2,48 +2,42 @@ const assert = require('assert');
 
 const { init } = require('gell/future');
 
-const dispatcher = require('gell-event/dispatcher');
-const user = require('gell-event/user');
-
-const plan = require('../../event/plan');
 const schedule = require('../../event/schedule');
+
+const scheduleScenario = require('../../scenario/schedule');
 
 describe('schedule event', function() {
 	let event;
+
+	beforeEach(function() {
+		event = {
+			deps: this.deps,
+			source: {
+				params: {},
+			},
+		}
+	})
 
 	describe('action', function() {
 		let startTs, plan_, template$;
 
 		beforeEach(async function() {
-			const [$dispatcher] = init(dispatcher({ plan: plan.action }));
+			const [$scenario] = init(scheduleScenario('dan', this.deps));
 
-			const $user = user('dan', this.deps.branch({ $dispatcher }));
-			$user.next().value;
+			plan_ = await $scenario.next({ parentId: '1000' }).value;
 
-			const planParams = {
-				parentId: '1000'
-			}
-			plan_ = await $user.next({ name: 'plan', params: planParams }).value;
-
+			startTs = Date.UTC(2024, 8, 23, 15, 30);
 			template$ = {
 				title: "Future Tutoring Session",
 				// duration: oneHour(),
 				duration: 1000*60*60,
 				type: "entheon#tutoring#virtual",  // WIP: spitballing here
 			};
-			startTs = Date.UTC(2024, 8, 23, 15, 30);
 
-			event = {
-				deps: this.deps,
-				source: {
-					params: {
-						planId: plan_.id,
-						startTs,
-						timeZone: 'America/New York'
-					},
-					template: template$  // WIP: TEMP
-				},
-			}
+			event.source.params.planId = plan_.id;
+			event.source.params.startTs = startTs;
+			event.source.params.timeZone = 'America/New York';
+			event.source.template = template$ // WIP: TEMP
 		})
 
 		it('returns event', async function() {

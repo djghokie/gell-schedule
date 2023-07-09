@@ -6,19 +6,29 @@ const put = require('gell-aws-dynamodb/mock/put');
 
 const invite = require('../../event/invite');
 
+const scheduleScenario = require('../../scenario/schedule');
+
 describe('invite event', function() {
-	let event;
+	let event, plan_;
+
+	beforeEach(async function() {
+		const [$scenario] = init(scheduleScenario('dan', this.deps));
+
+		plan_ = await $scenario.next({ parentId: '1000' }).value;
+
+		event = {
+			deps: this.deps,
+			user: 'dan',
+			source: {
+				params: {
+				},
+			},
+		}
+	})
 
 	describe('action', function() {
 		beforeEach(function() {
-			event = {
-				deps: this.deps,
-				userId: 'dan',
-				source: {
-					params: {
-					}
-				},
-			}
+			event.source.params.planId = plan_.id;
 		})
 
 		it('returns invitation', async function() {
@@ -36,7 +46,9 @@ describe('invite event', function() {
 			const invitation$ = this.store.lastSaved;
 
 			assert(invitation$.id);
+			assert.strictEqual(invitation$.parentId, plan_.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 		})
 
 		it('saves invitation context', async function() {
@@ -69,4 +81,45 @@ describe('invite event', function() {
 			return assert.rejects(z => invite.action(event));
 		})
 	})
+
+	describe('effect', function() {
+		beforeEach(function() {
+			event.plan_ = plan_;
+		})
+		
+		it('returns invitation', async function() {
+			const invitation_ = await invite.effect(event);
+
+			const invitation$ = invitation_.snapshot();
+
+			assert(invitation$.id);
+			assert.strictEqual(invitation$.type, 'INVITATION');
+		})
+
+		it('saves invitation', async function() {
+			await invite.effect(event);
+
+			const invitation$ = this.store.lastSaved;
+
+			assert(invitation$.id);
+			assert.strictEqual(invitation$.parentId, plan_.id);
+			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
+		})
+
+		it('saves invitation context', async function() {
+			event.source.params.context = {
+				name: 'Suburban',
+				capacity: 6
+			}
+
+			await invite.effect(event);
+
+			const invitation$ = this.store.lastSaved;
+
+			assert.strictEqual(invitation$.name, 'Suburban');
+			assert.strictEqual(invitation$.capacity, 6);
+		})
+	})
+
 })
