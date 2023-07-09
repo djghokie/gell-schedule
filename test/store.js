@@ -34,8 +34,8 @@ function factory(deps) {
 function dependencies() {
 	const store = new TransientStore();
 
-	const [$lookup] = init(get(store.items));
-	const [$persist] = init(put(store.items));
+	const [$lookup] = init(get(store.items, 'parentId', 'id'));
+	const [$persist] = init(put(store.items, 'parentId', 'id'));
 
 	return { store, $lookup, $persist };
 }

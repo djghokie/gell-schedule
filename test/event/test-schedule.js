@@ -34,7 +34,7 @@ describe('schedule event', function() {
 				type: "entheon#tutoring#virtual",  // WIP: spitballing here
 			};
 
-			event.source.params.planId = plan_.id;
+			event.source.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') }
 			event.source.params.startTs = startTs;
 			event.source.params.timeZone = 'America/New York';
 			event.source.template = template$ // WIP: TEMP
@@ -45,8 +45,8 @@ describe('schedule event', function() {
 
 			const event$ = event_.snapshot();
 
-			assert.strictEqual(event$.planId, plan_.id);
 			assert.strictEqual(event$.parentId, plan_.id);
+			assert.strictEqual(event$.conferenceId, plan_.id);
 			assert.strictEqual(event$.start.ts, startTs);
 			// assert.deepStrictEqual(event$.end, { ts: Date.UTC(2024, 8, 23, 16, 30)});
 			assert(event$.createdTs);

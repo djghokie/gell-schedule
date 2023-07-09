@@ -35,13 +35,18 @@ exports.action = async function(event) {
 	assert(user, 'user is required');
 	assert(source, 'source is required');
 	
-	const planId = _.get(source, "params.planId");
-	assert(planId, 'planId is required');
+	/**
+	 * WIP: using key instead of id here
+	 * 	- first time ive done this
+	 * 	- makes action more flexible by supporting other types of keys
+	 */
+	const planKey = _.get(source, "params.planKey");
+	assert(planKey, 'planKey is required');
 
 	const { $lookup } = await deps.resolve('$lookup');
 
-	const plan$ = await $lookup.next({ id: planId }).value;
-	assert(plan$, `plan (id=${planId}) not found`);
+	const plan$ = await $lookup.next(planKey).value;
+	assert(plan$, `plan (${JSON.stringify(planKey)}) not found`);
 
 	const context = _.get(source, "params.context");
 

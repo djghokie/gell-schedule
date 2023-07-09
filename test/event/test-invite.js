@@ -28,7 +28,7 @@ describe('invite event', function() {
 
 	describe('action', function() {
 		beforeEach(function() {
-			event.source.params.planId = plan_.id;
+			event.source.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') };
 		})
 
 		it('returns invitation', async function() {

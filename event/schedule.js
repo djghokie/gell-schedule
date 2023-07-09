@@ -46,14 +46,15 @@ exports.action = async function(event) {
 	assert(deps, 'event must define deps');
 	assert(source, 'event must define source');
 
-	const { planId, startTs, timeZone } = source.params || {};
+	const { planKey, startTs, timeZone } = source.params || {};
 	
-	assert(planId, 'planId is required');
+	assert(planKey, 'planKey is required');
 	assert(_.isNumber(startTs), 'startTs is required');
 
 	const { $lookup, $persist } = await deps.resolve('$lookup', '$persist');
 
-	const plan$ = await $lookup.next({ id: planId }).value;
+	const plan$ = await $lookup.next(planKey).value;
+	assert(plan$, `plan ${JSON.stringify(planKey)} not found`);
 
 	/**
 	 * WIP: where does the template come from?
@@ -61,10 +62,7 @@ exports.action = async function(event) {
 	 * 	- could be passed in as part of params?
 	 * 	- for right now it is not required
 	 */
-
-	let template$ = _.get(source, 'template') || plan$.template || {};
-
-	assert(plan$, 'plan session not found');
+	const template$ = _.get(source, 'template') || plan$.template || {};
 	assert(template$, 'catalog does not define template (id=?)');
 
 	// should the date be in the future?
@@ -81,8 +79,8 @@ exports.action = async function(event) {
 	// const event_ = materialize();
 	const event_ = new Timeline(startTs);
 	event_.set('id', uuid());
-	event_.set('planId', planId);  // TODO: don't think this is needed anymore
-	event_.set('parentId', planId);
+	event_.set('parentId', plan$.id);
+	event_.set('conferenceId', plan$.conferenceId);
 
 	event_.set('_start', startTs);  // WIP: this is needed to derive the scheduleDate
 	// // event_.set('end', startTs + duration);
