@@ -20,7 +20,10 @@ describe('schedule event', function() {
 			const $user = user('dan', this.deps.branch({ $dispatcher }));
 			$user.next().value;
 
-			plan_ = await $user.next({ name: 'plan' }).value;
+			const planParams = {
+				parentId: '1000'
+			}
+			plan_ = await $user.next({ name: 'plan', params: planParams }).value;
 
 			template$ = {
 				title: "Future Tutoring Session",

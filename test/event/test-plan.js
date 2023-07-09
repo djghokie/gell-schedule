@@ -17,11 +17,15 @@ describe('plan event', function() {
 
 	describe('action', function() {
 		beforeEach(function() {
+			const parentId = '1000';
+
 			event = {
 				user: { id: 'dan'},
 				deps: this.deps,
 				source: {
 					params: {
+						parentId,
+						type: 'ITINERARY',
 						template
 					}
 				}
@@ -47,8 +51,12 @@ describe('plan event', function() {
 			const plan$ = this.store.lastSaved;
 
 			assert(plan$.id);
+			assert.strictEqual(plan$.parentId, '1000');
 			assert(plan$.initiatedTs);
+			assert(plan$.updatedTs);
 			assert.strictEqual(plan$.initiatorId, 'dan');
+			assert.strictEqual(plan$.type, 'ITINERARY');
+			assert.strictEqual(plan$.status, 'INITIATED');
 		})
 	})
 })

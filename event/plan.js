@@ -6,7 +6,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { materialize } = require('gell-session/domain/session');
+const plan = require('../domain/plan');
 
 /**
  * WIP: continue to flesh out template concept
@@ -32,16 +32,23 @@ exports.action = async function(event) {
 	const { deps, user, source } = event;
 	assert(deps, 'deps must be associated with event');
 	assert(user, 'user is required');
-
+	
+	const parentId = _.get(source, 'params.parentId');
+	const type = _.get(source, 'params.type');
 	const template = _.get(source, 'params.template');  // WIP: lookup instead
+	
+	assert(parentId, 'parentId is required');
 
 	// assert(template, 'no template found');  // WIP: not required for now
 
 	const { $persist } = await deps.resolve('$persist');
 
-	const plan_ = materialize();
-	plan_.set('initiatorId', user.id);
-	plan_.set('template', template);
+	const plan_ = plan.materialize({
+		parentId,
+		type,
+		initiatorId: user.id,
+		template
+	});
 
 	/**
 	 * WIP: this should initiate a planning Session
