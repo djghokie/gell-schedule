@@ -7,7 +7,6 @@ const session = require('gell-session/domain/session');
  */
 function materialize(plan$={}) {
 	const plan_ = session.materialize(plan$);
-	plan_.set('parentId', plan$.parentId);
 	plan_.set('conferenceId', plan$.conferenceId);
 	plan_.set('realm', 'SCHEDULE');
 	plan_.set('initiatorId', plan$.initiatorId);
