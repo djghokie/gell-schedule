@@ -1,6 +1,7 @@
 const assert = require('assert');
 
 const { init } = require('gell/future');
+const session = require('gell-session/domain/session');
 
 const schedule = require('../../event/schedule');
 
@@ -75,11 +76,9 @@ describe('schedule event', function() {
 	describe('effect', function() {
 		let startTs, template$;
 
-		beforeEach(function() {
-			event.plan_ = plan_;
-		})
-		
 		beforeEach(async function() {
+			event.plan_ = plan_;
+
 			startTs = Date.UTC(2024, 8, 23, 15, 30);
 			template$ = {
 				title: "Future Tutoring Session",
@@ -123,6 +122,41 @@ describe('schedule event', function() {
 			const event$ = this.store.lastSaved;
 
 			assert.strictEqual(event$.email, 'dan@test.com');
+		})
+	})
+
+	describe('target session', function() {
+		let startTs, target_;
+
+		beforeEach(async function() {
+			target_ = session.materialize({
+				id: '1001',
+				parentId: '1000'
+			});
+
+			await this.store.save(target_);
+
+			event.plan_ = plan_;
+
+			startTs = Date.UTC(2024, 8, 23, 15, 30);
+
+			// event.plan_ = plan_;
+			event.target_ = target_;
+			event.source.params.startTs = startTs;
+			event.source.params.timeZone = 'America/New York';
+		})
+
+		it('updates target', async function() {
+			await schedule.merge(event);
+
+			const target$ = this.store.lastSaved;
+
+			assert.strictEqual(target$.id, target_.id);
+			assert.strictEqual(target$.parentId, target_.get('parentId'));
+			// assert.strictEqual(target$.conferenceId, plan_.get('conferenceId'));
+			// assert.strictEqual(target$.resourceId, resource_.get('id'));
+			assert.strictEqual(target$.startTs, startTs);
+			assert.strictEqual(target$.timeZone, 'America/New York');
 		})
 	})
 })

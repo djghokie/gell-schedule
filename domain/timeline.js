@@ -10,6 +10,8 @@ const sub = require('date-fns/sub');
 const FORMAT = 'yyyy-MM-dd HH:mm';
 
 /**
+ * WIP: this is really a projection of a series of events
+ * 
  * WIP
  * 	- the Timeline should really used derived start and end attributes
  * 		- alternatively, Schedule could be created to use events to derive start/end times

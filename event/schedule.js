@@ -1,6 +1,11 @@
 /**
  * WIP: placeholder for scheduling an event
  * 	- might want to come up with some name to differentiate between gell event and schedule event
+ * 
+ * WIP: perhaps should allow anything to be scheduled
+ * 	- merge schedule attributes with a target
+ * 	- target probably a session
+ * 		- potentially other things
 */
 
 const assert = require('assert');
@@ -152,4 +157,39 @@ exports.effect = async function(event) {
 	const context = _.get(source, "params.context");
 
 	return doSchedule(event_, plan_, context, deps);
+}
+
+exports.merge = async function(event) {
+	assert(event, 'event is required');
+
+	const { deps, plan_, target_, source } = event;
+	assert(deps, 'deps must be associated with event');
+	// assert(plan_, 'plan_ is required');
+	assert(target_, 'target_ is required');
+	assert(source, 'source is required');
+
+	const { startTs, timeZone } = source.params || {};
+	assert(_.isNumber(startTs), 'startTs is required');
+
+	const { $persist } = await deps.resolve('$persist');
+
+	// target_.deriveFormattedAttribute('scheduleDate', '_start', 'yyyy-MM-dd');
+
+	// // WIP: not sure if these should be here; probably in materialize instead
+	// target_.formattedDateAttribute('formatted', 'start', FORMAT);
+	// target_.formattedDateAttribute('formatted', 'end', FORMAT);
+
+	// WIP: perform the merge
+	materialize.all({
+		startTs,
+		timeZone
+	}, target_);
+
+	const context = _.get(source, "params.context");
+	if (context !== undefined) materialize.all(context, target_);
+
+	await $persist.next(target_);
+
+	return target_;
+
 }
