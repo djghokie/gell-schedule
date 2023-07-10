@@ -1,8 +1,6 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { State } = require('gell');
-
 const materialize = require('gell/state/materialize');
 
 const plan = require('../domain/plan');

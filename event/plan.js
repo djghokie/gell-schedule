@@ -8,6 +8,8 @@ const _ = require('lodash');
 
 const plan = require('../domain/plan');
 
+const materialize = require('gell/state/materialize');
+
 /**
  * WIP: continue to flesh out template concept
  * 	- where would it be created?
@@ -43,6 +45,13 @@ exports.action = async function(event) {
 
 	const { $persist } = await deps.resolve('$persist');
 
+	/**
+	 * WIP: this should initiate a planning Session
+	 * 	- there should be some attribute that is set to "INITIATOR" (or SCHEDULE#INITIATOR)
+	 * 		- "role"?
+	 * 		- "stereotype"?
+	 */
+
 	const plan_ = plan.materialize({
 		parentId,
 		type,
@@ -50,7 +59,38 @@ exports.action = async function(event) {
 		template
 	});
 
-	plan_.set('conferenceId', plan_.id);
+	const context = _.get(source, "params.context");
+
+	if (context !== undefined) materialize.all(context, plan_);
+
+	// await $persist.return();
+	await $persist.next(plan_).value;
+
+	return plan_;
+}
+
+/**
+ * WIP: currently no difference between action and effect
+ * 
+ * @param {*} event 
+ * @returns 
+ */
+exports.effect = async function(event) {
+	assert(event, 'event is required');
+
+	const { deps, user, source } = event;
+	assert(deps, 'deps must be associated with event');
+	assert(user, 'user is required');
+	
+	const parentId = _.get(source, 'params.parentId');
+	const type = _.get(source, 'params.type');
+	const template = _.get(source, 'params.template');  // WIP: lookup instead
+	
+	assert(parentId, 'parentId is required');
+
+	// assert(template, 'no template found');  // WIP: not required for now
+
+	const { $persist } = await deps.resolve('$persist');
 
 	/**
 	 * WIP: this should initiate a planning Session
@@ -59,8 +99,19 @@ exports.action = async function(event) {
 	 * 		- "stereotype"?
 	 */
 
-	await $persist.next(plan_);
+	const plan_ = plan.materialize({
+		parentId,
+		type,
+		initiatorId: user.id,
+		template
+	});
+
+	const context = _.get(source, "params.context");
+
+	if (context !== undefined) materialize.all(context, plan_);
+
 	// await $persist.return();
+	await $persist.next(plan_).value;
 
 	return plan_;
 }
