@@ -143,6 +143,7 @@ describe('schedule event', function() {
 			// event.plan_ = plan_;
 			event.target_ = target_;
 			event.source.params.startTs = startTs;
+			event.source.params.duration = { hours: 2 };
 			event.source.params.timeZone = 'America/New York';
 		})
 
@@ -156,6 +157,7 @@ describe('schedule event', function() {
 			// assert.strictEqual(target$.conferenceId, plan_.get('conferenceId'));
 			// assert.strictEqual(target$.resourceId, resource_.get('id'));
 			assert.strictEqual(target$.startTs, startTs);
+			assert.strictEqual(target$.endTs, Date.UTC(2024, 8, 23, 17, 30));
 			assert.strictEqual(target$.timeZone, 'America/New York');
 		})
 	})

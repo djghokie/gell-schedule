@@ -30,12 +30,14 @@ async function doInvite(resource_, plan_, params={}, deps) {
 	 *		- could be solved by a $transaction implementation
 	 */
 	const startTs = params.startTs || plan_.get('startTs');
+	const endTs = params.endTs || plan_.get('endTs');
 	if (startTs) {
 		await schedule.merge({
 			target_: invitation_,
 			source: {
 				params: {
-					startTs
+					startTs,
+					endTs
 				}
 			},
 			deps

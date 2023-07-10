@@ -15,6 +15,7 @@ const materialize = require('gell/state/materialize');
 
 const plan = require('../domain/plan');
 const scheduledEvent = require('../domain/event');
+const add = require('date-fns/add');
 
 const FORMAT = 'yyyy-MM-dd HH:mm';
 
@@ -168,8 +169,9 @@ exports.merge = async function(event) {
 	assert(target_, 'target_ is required');
 	assert(source, 'source is required');
 
-	const { startTs, timeZone } = source.params || {};
+	const { startTs, endTs, duration, timeZone } = source.params || {};
 	assert(_.isNumber(startTs), 'startTs is required');
+	assert(_.isNumber(endTs) || _.isObjectLike(duration), 'endTs or duration required');
 
 	const { $persist } = await deps.resolve('$persist');
 
@@ -184,6 +186,8 @@ exports.merge = async function(event) {
 		startTs,
 		timeZone
 	}, target_);
+
+	target_.set('endTs', endTs || add(startTs, duration).getTime());
 
 	const context = _.get(source, "params.context");
 	if (context !== undefined) materialize.all(context, target_);

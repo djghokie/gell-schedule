@@ -136,6 +136,7 @@ describe('invite event', function() {
 
 		it('schedules invitation explicitly', async function() {
 			event.source.params.startTs = startTs;
+			event.source.params.endTs = startTs + 10000;
 
 			await invite.effect(event);
 
@@ -147,10 +148,12 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
 			assert.strictEqual(invitation$.startTs, startTs);
+			assert.strictEqual(invitation$.endTs, startTs + 10000);
 		})
 
 		it('schedules invitation from plan', async function() {
 			plan_.set('startTs', startTs);
+			plan_.set('endTs', startTs + 10000);
 
 			await invite.effect(event);
 
