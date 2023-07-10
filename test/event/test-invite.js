@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const { DependencyContainer } = require('gell');
+const { State, DependencyContainer } = require('gell');
 const { init } = require('gell/future');
 const put = require('gell-aws-dynamodb/mock/put');
 
@@ -9,10 +9,13 @@ const invite = require('../../event/invite');
 const scheduleScenario = require('../../scenario/schedule');
 
 describe('invite event', function() {
-	let event, plan_;
+	let event, resource_, plan_;
 
 	beforeEach(async function() {
 		const [$scenario] = init(scheduleScenario('dan', this.deps));
+
+		resource_ = new State();
+		resource_.set('id', '2000');
 
 		plan_ = await $scenario.next({ parentId: '1000' }).value;
 
@@ -28,6 +31,7 @@ describe('invite event', function() {
 
 	describe('action', function() {
 		beforeEach(function() {
+			event.source.params.resourceId = resource_.get('id');
 			event.source.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') };
 		})
 
@@ -49,6 +53,7 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.parentId, plan_.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
+			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
 		})
 
 		it('saves invitation context', async function() {
@@ -84,6 +89,7 @@ describe('invite event', function() {
 
 	describe('effect', function() {
 		beforeEach(function() {
+			event.resource_ = resource_;
 			event.plan_ = plan_;
 		})
 		
@@ -105,6 +111,7 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.parentId, plan_.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
+			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
 		})
 
 		it('saves invitation context', async function() {

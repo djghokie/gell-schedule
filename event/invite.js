@@ -1,17 +1,20 @@
 const assert = require('assert');
 const _ = require('lodash');
 
+const { State } = require('gell');
+
 const materialize = require('gell/state/materialize');
 
 const plan = require('../domain/plan');
 const invitation = require('../domain/invitation');
 
-async function doInvite(plan_, context, deps) {
+async function doInvite(resource_, plan_, context, deps) {
 	const { $persist } = await deps.resolve('$persist');
 
 	const invitation_ = invitation.materialize({
 		parentId: plan_.id,
 		conferenceId: plan_.get('conferenceId'),
+		resourceId: resource_.get('id'),
 	});
 
 	if (context !== undefined) materialize.all(context, invitation_);
@@ -43,6 +46,11 @@ exports.action = async function(event) {
 	const planKey = _.get(source, "params.planKey");
 	assert(planKey, 'planKey is required');
 
+	const resourceId = _.get(source, "params.resourceId");
+	assert(resourceId, 'resourceId is required');
+
+	const resource_ = materialize.all({ id: resourceId });
+
 	const { $lookup } = await deps.resolve('$lookup');
 
 	const plan$ = await $lookup.next(planKey).value;
@@ -50,18 +58,19 @@ exports.action = async function(event) {
 
 	const context = _.get(source, "params.context");
 
-	return doInvite(plan.materialize(plan$),context, deps);
+	return doInvite(resource_, plan.materialize(plan$),context, deps);
 }
 
 exports.effect = async function(event) {
 	assert(event, 'event is required');
 
-	const { deps, plan_, source } = event;
+	const { deps, resource_, plan_, source } = event;
 	assert(deps, 'deps must be associated with event');
+	assert(resource_, 'resource_ is required');
 	assert(plan_, 'plan_ is required');
 	assert(source, 'source is required');
 
 	const context = _.get(source, "params.context");
 
-	return doInvite(plan_, context, deps);
+	return doInvite(resource_, plan_, context, deps);
 }
