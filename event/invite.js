@@ -5,20 +5,43 @@ const materialize = require('gell/state/materialize');
 
 const plan = require('../domain/plan');
 const invitation = require('../domain/invitation');
+const schedule = require('../event/schedule');
 
-async function doInvite(resource_, plan_, context, deps) {
+async function doInvite(resource_, plan_, params={}, deps) {
 	const { $persist } = await deps.resolve('$persist');
 
 	const invitation_ = invitation.materialize({
 		parentId: plan_.id,
 		conferenceId: plan_.get('conferenceId'),
 		resourceId: resource_.get('id'),
+
+		// startTs: 1000
 	});
 
+	const { context } = params;
 	if (context !== undefined) materialize.all(context, invitation_);
 
 	await $persist.next(invitation_).value;
 
+	/**
+	 * WIP: schedule the invitation
+	 * 	- this saves the invitation again
+	 * 		- could pass in flag
+	 *		- could be solved by a $transaction implementation
+	 */
+	const startTs = params.startTs || plan_.get('startTs');
+	if (startTs) {
+		await schedule.merge({
+			target_: invitation_,
+			source: {
+				params: {
+					startTs
+				}
+			},
+			deps
+		});
+	}
+	
 	return invitation_;
 }
 
@@ -54,9 +77,7 @@ exports.action = async function(event) {
 	const plan$ = await $lookup.next(planKey).value;
 	assert(plan$, `plan (${JSON.stringify(planKey)}) not found`);
 
-	const context = _.get(source, "params.context");
-
-	return doInvite(resource_, plan.materialize(plan$),context, deps);
+	return doInvite(resource_, plan.materialize(plan$), source.params, deps);
 }
 
 exports.effect = async function(event) {
@@ -68,7 +89,5 @@ exports.effect = async function(event) {
 	assert(plan_, 'plan_ is required');
 	assert(source, 'source is required');
 
-	const context = _.get(source, "params.context");
-
-	return doInvite(resource_, plan_, context, deps);
+	return doInvite(resource_, plan_, source.params, deps);
 }

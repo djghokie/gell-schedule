@@ -1,4 +1,5 @@
 const assert = require('assert');
+const _ = require('lodash');
 
 const { State, DependencyContainer } = require('gell');
 const { init } = require('gell/future');
@@ -88,7 +89,11 @@ describe('invite event', function() {
 	})
 
 	describe('effect', function() {
+		let startTs;
+
 		beforeEach(function() {
+			startTs = Date.UTC(2024, 8, 23, 15, 30);
+
 			event.resource_ = resource_;
 			event.plan_ = plan_;
 		})
@@ -112,6 +117,7 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.type, 'INVITATION');
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
+			assert(_.isUndefined(invitation$.startTs));
 		})
 
 		it('saves invitation context', async function() {
@@ -126,6 +132,36 @@ describe('invite event', function() {
 
 			assert.strictEqual(invitation$.name, 'Suburban');
 			assert.strictEqual(invitation$.capacity, 6);
+		})
+
+		it('schedules invitation explicitly', async function() {
+			event.source.params.startTs = startTs;
+
+			await invite.effect(event);
+
+			const invitation$ = this.store.lastSaved;
+
+			assert(invitation$.id);
+			assert.strictEqual(invitation$.parentId, plan_.id);
+			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
+			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
+			assert.strictEqual(invitation$.startTs, startTs);
+		})
+
+		it('schedules invitation from plan', async function() {
+			plan_.set('startTs', startTs);
+
+			await invite.effect(event);
+
+			const invitation$ = this.store.lastSaved;
+
+			assert(invitation$.id);
+			assert.strictEqual(invitation$.parentId, plan_.id);
+			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
+			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
+			assert.strictEqual(invitation$.startTs, startTs);
 		})
 	})
 
