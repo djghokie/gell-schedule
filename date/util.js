@@ -6,6 +6,14 @@ const startOfHour = require('date-fns/startOfHour');
 const startOfMinute = require('date-fns/startOfMinute');
 const startOfSecond = require('date-fns/startOfSecond');
 
+/**
+ * WIP: doesn't work exactly right
+ * 	- not rounding up quite like intended
+ * 
+ * @param {*} from 
+ * @param {*} duration 
+ * @returns 
+ */
 function stepUp(from, duration) {
 	const { year, month, days, hours, minutes, seconds } = duration;
 
