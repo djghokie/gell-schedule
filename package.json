@@ -1,6 +1,6 @@
 {
   "name": "gell-schedule",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "gell baced approach to time based scheduling",
   "main": "index.js",
   "scripts": {
@@ -18,7 +18,7 @@
     "date-fns-tz": "^2.0.0",
     "gell": "1.15.0",
     "gell-event": "^0.0.1",
-    "gell-session": "1.1.0",
+    "gell-session": "^1.1.0",
     "lodash": "^4.17.21",
     "node-schedule": "^2.1.1"
   },
