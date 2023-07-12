@@ -12,6 +12,7 @@ function materialize(invitation$={}) {
 	invitation_.set('status', invitation$.status || 'INVITED');
 	invitation_.set('conferenceId', invitation$.conferenceId);
 	invitation_.set('resourceId', invitation$.resourceId);
+	invitation_.set('resource', invitation$.resource);
 
 	return invitation_;
 }

@@ -117,6 +117,7 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.type, 'INVITATION');
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
+			assert.deepStrictEqual(invitation$.resource, resource_.snapshot());
 			assert(_.isUndefined(invitation$.startTs));
 		})
 

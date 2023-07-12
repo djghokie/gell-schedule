@@ -14,9 +14,8 @@ async function doInvite(resource_, plan_, params={}, deps) {
 		parentId: plan_.id,
 		conferenceId: plan_.get('conferenceId'),
 		resourceId: resource_.get('id'),
-
-		// startTs: 1000
 	});
+	invitation_.set("resource", resource_);
 
 	const { context } = params;
 	if (context !== undefined) materialize.all(context, invitation_);
