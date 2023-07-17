@@ -15,6 +15,11 @@ exports.action = async function(event) {
  * 
  * WIP: this should use the workflow abstraction
  * 
+ * WIP: should this recursively apply to sessions with parentId===sessionId?
+ * 	- or just query conferenceId?
+ * 
+ * WIP: this should be combined with end event
+ * 
  * @param {*} event 
  */
 exports.effect = async function(event) {

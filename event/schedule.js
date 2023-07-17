@@ -165,6 +165,10 @@ exports.effect = async function(event) {
  * 
  * WIP: address use case where existing Session (usually a plan) needs to be scheduled
  * 	- unclear if resource_ should be rewuired (for now it is optional)
+ * 	- this might be the only use case
+ * 		- action does this
+ * 		- effect does this
+ * 		- otherwise invite probably is used
  * 
  * @param {*} event 
  * @returns 
