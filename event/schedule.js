@@ -160,12 +160,20 @@ exports.effect = async function(event) {
 	return doSchedule(event_, plan_, context, deps);
 }
 
+/**
+ * Schedules an existing Session
+ * 
+ * WIP: address use case where existing Session (usually a plan) needs to be scheduled
+ * 	- unclear if resource_ should be rewuired (for now it is optional)
+ * 
+ * @param {*} event 
+ * @returns 
+ */
 exports.merge = async function(event) {
 	assert(event, 'event is required');
 
-	const { deps, plan_, target_, source } = event;
+	const { deps, plan_, target_, resource_, source } = event;
 	assert(deps, 'deps must be associated with event');
-	// assert(plan_, 'plan_ is required');
 	assert(target_, 'target_ is required');
 	assert(source, 'source is required');
 
@@ -188,6 +196,11 @@ exports.merge = async function(event) {
 	}, target_);
 
 	target_.set('endTs', endTs || add(startTs, duration).getTime());
+
+	if (resource_) {
+		target_.set("resource", resource_);
+		target_.set("resourceId", resource_.get('id'));
+	}
 
 	const context = _.get(source, "params.context");
 	if (context !== undefined) materialize.all(context, target_);

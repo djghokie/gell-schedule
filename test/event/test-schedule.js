@@ -1,5 +1,6 @@
 const assert = require('assert');
 
+const { State } = require('gell');
 const { init } = require('gell/future');
 const session = require('gell-session/domain/session');
 
@@ -136,11 +137,8 @@ describe('schedule event', function() {
 
 			await this.store.save(target_);
 
-			event.plan_ = plan_;
-
 			startTs = Date.UTC(2024, 8, 23, 15, 30);
 
-			// event.plan_ = plan_;
 			event.target_ = target_;
 			event.source.params.startTs = startTs;
 			event.source.params.duration = { hours: 2 };
@@ -156,6 +154,25 @@ describe('schedule event', function() {
 			assert.strictEqual(target$.parentId, target_.get('parentId'));
 			// assert.strictEqual(target$.conferenceId, plan_.get('conferenceId'));
 			// assert.strictEqual(target$.resourceId, resource_.get('id'));
+			assert.strictEqual(target$.startTs, startTs);
+			assert.strictEqual(target$.endTs, Date.UTC(2024, 8, 23, 17, 30));
+			assert.strictEqual(target$.timeZone, 'America/New York');
+		})
+
+		it('with resource', async function() {
+			const resource_ = new State();
+			resource_.set('id', 'vehicle-100');
+			resource_.set('name', 'Vehicle 100');
+			event.resource_ = resource_;
+
+			await schedule.merge(event);
+
+			const target$ = this.store.lastSaved;
+
+			assert.strictEqual(target$.id, target_.id);
+			assert.strictEqual(target$.parentId, target_.get('parentId'));
+			assert.strictEqual(target$.resourceId, resource_.get('id'));
+			assert.strictEqual(target$.resource.name, "Vehicle 100");
 			assert.strictEqual(target$.startTs, startTs);
 			assert.strictEqual(target$.endTs, Date.UTC(2024, 8, 23, 17, 30));
 			assert.strictEqual(target$.timeZone, 'America/New York');
