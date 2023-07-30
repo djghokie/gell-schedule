@@ -9,7 +9,7 @@ const { State } = require('gell');
 
 const { ScheduleDate } = require('./date');
 
-const add = require('date-fns/add');
+const { add } = require('date-fns');
 const zonedTimeToUtc = require('date-fns-tz/zonedTimeToUtc');
 const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
 const format = require('date-fns-tz/format');

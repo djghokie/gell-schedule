@@ -4,8 +4,7 @@ const _ = require('lodash');
 const Schedule  = require('./schedule');
 const { TimeBlock } = require('./block');
 
-const add = require('date-fns/add');
-const sub = require('date-fns/sub');
+const { add, sub } = require('date-fns');
 
 const FORMAT = 'yyyy-MM-dd HH:mm';
 

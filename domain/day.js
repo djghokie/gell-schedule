@@ -2,7 +2,7 @@ const { fromDate } = require('./block');
 
 const format = require('date-fns/format');
 
-const add = require('date-fns/add');
+const { add } = require('date-fns');
 const sub = require('date-fns/sub');
 const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
 

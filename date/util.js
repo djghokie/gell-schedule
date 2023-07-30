@@ -1,10 +1,12 @@
-const add = require('date-fns/add');
-const startOfYear = require('date-fns/startOfYear');
-const startOfMonth = require('date-fns/startOfMonth');
-const startOfDay = require('date-fns/startOfDay');
-const startOfHour = require('date-fns/startOfHour');
-const startOfMinute = require('date-fns/startOfMinute');
-const startOfSecond = require('date-fns/startOfSecond');
+const {
+	add,
+	startOfYear,
+	startOfMonth,
+	startOfDay,
+	startOfHour,
+	startOfMinute,
+	startOfSecond,
+} = require('date-fns');
 
 /**
  * WIP: doesn't work exactly right

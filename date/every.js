@@ -2,8 +2,7 @@ const _ = require('lodash');
 
 const { stepUp } = require('./util');
 
-const add = require('date-fns/add');
-const isAfter = require('date-fns/isAfter');
+const { add, isAfter } = require('date-fns');
 
 const DEFAULTS = {
 	start: new Date(),

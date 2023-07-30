@@ -15,7 +15,7 @@ const materialize = require('gell/state/materialize');
 
 const plan = require('../domain/plan');
 const scheduledEvent = require('../domain/event');
-const add = require('date-fns/add');
+const { add } = require('date-fns');
 
 const FORMAT = 'yyyy-MM-dd HH:mm';
 
