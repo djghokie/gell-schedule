@@ -11,6 +11,7 @@ const { State } = require('gell');
 const zonedTimeToUtc = require('date-fns-tz/zonedTimeToUtc');
 const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
 const format = require('date-fns-tz/format');
+const getTimezoneOffset = require('date-fns-tz/getTimezoneOffset');
 
 /**
  * Abstracts a javascript Date for the purposes of scheduling
@@ -114,10 +115,14 @@ class ScheduleDate extends State {
 	 * @returns 
 	 */
 	snapshot(timeZone) {
+		// supports a default "timeZone" attribute as part of State
+		const tzVal = timeZone || this.get('timeZone');
+		
+		if (tzVal && !isNaN(getTimezoneOffset(timeZone))) var tz = tzVal;
+		
 		// TODO: could add timeZone, offset, GMT, etc attributes
 
-		// supports a default "timeZone" attribute as part of State
-		return super.snapshot(timeZone || this.get('timeZone'));
+		return super.snapshot(tz);
 	}
 
 }
