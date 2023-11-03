@@ -1,8 +1,9 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { State, DependencyContainer } = require('gell');
+const { State } = require('gell');
 const { init } = require('gell/future');
+const DependencyContainer = require('gell-dependency/container');
 const put = require('gell-aws-dynamodb/mock/put');
 
 const invite = require('../../event/invite');

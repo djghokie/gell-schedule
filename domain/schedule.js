@@ -111,8 +111,8 @@ class Schedule extends TimeBlock {
 	 */
 	insert(event, adjustScheduleBounds=false) {
 		assert(event);
-		assert(_.isNumber(event.start));
-		assert(_.isNumber(event.end));
+		assert(_.isNumber(event.start, 'start is required'));
+		assert(_.isNumber(event.end, 'end is required'));
 		assert(event.start < event.end);
 
 		let { events, _latestEndingEvent } = this;

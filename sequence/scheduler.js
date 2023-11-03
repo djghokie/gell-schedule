@@ -19,11 +19,11 @@ const DEFAULT_OPTIONS = {
  * WIP: currently triggers function is optional
  */
 module.exports = function* scheduler(triggersF, deps, options={}) {
-	assert(deps.get('logger', true), 'must define logger dependency');
-	assert(deps.get('$dispatcher', true), 'must define $dispatcher dependency');
+	assert(deps.find('logger', true), 'must define logger dependency');
+	assert(deps.find('$dispatcher', true), 'must define $dispatcher dependency');
 
 	// get logger here until resolve is not async
-	const logger = deps.get('logger', true);
+	const logger = deps.resolveSingle('logger');
 
 	const mergedOptions = _.defaults(options, DEFAULT_OPTIONS);
 

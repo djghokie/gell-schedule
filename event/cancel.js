@@ -3,7 +3,7 @@ const _ = require('lodash');
 
 const materialize = require('gell/state/materialize');
 
-const validate = require('../gell-event/validate');
+const validate = require('gell-session/validate');
 
 exports.action = async function(event) {
 }
@@ -23,7 +23,7 @@ exports.action = async function(event) {
  * @param {*} event 
  */
 exports.effect = async function(event) {
-	validate.validateEvent(event);
+	validate.basic(event);
 
 	const { deps, plan_, target_, source } = event;
 	assert(deps, 'deps must be associated with event');
