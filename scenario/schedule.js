@@ -3,8 +3,8 @@ const _ = require('lodash');
 
 const { init } = require('gell/future');
 
-const dispatcher = require('gell-event/dispatcher');
-const user = require('gell-event/user');
+const dispatcher = require('gell-session/dispatcher');
+const user = require('gell-session/user');
 
 const { State } = require('gell');
 const plan = require('../event/plan');

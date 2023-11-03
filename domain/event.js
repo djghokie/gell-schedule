@@ -33,7 +33,7 @@ function mergeSession(event_, event$) {
 /**
  * Materialize EVENT session State
  * 
- * WIP: possibly rename to avoid confusion with gell-event EVENT
+ * WIP: possibly rename to avoid confusion with gell-session EVENT
  */
 function materialize(event$={}) {
 	const event_ = new Timeline(event$.startTs || Date.now());

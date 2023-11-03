@@ -2,7 +2,7 @@ const assert = require('assert');
 
 const { State } = require('gell');
 const { init } = require('gell/future');
-const dispatcher = require('gell-event/dispatcher');
+const dispatcher = require('gell-session/dispatcher');
 
 const futureEvents = require('../../sequence/future-events');
 
