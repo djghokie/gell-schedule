@@ -4,9 +4,8 @@ const _ = require('lodash');
 const schedule = require('node-schedule');
 
 const { State } = require('gell');
-const drain = require('gell-aws-dynamodb/stream/drain');
-
-const delegatingSink = require('../gell/delegate');
+const delegatingSink = require('gell/stream/delegate');
+const drain = require('gell/stream/drain');
 
 const { format } = require('date-fns');
 
