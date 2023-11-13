@@ -1,6 +1,6 @@
 {
   "name": "gell-schedule",
-  "version": "0.0.11",
+  "version": "0.1.0",
   "description": "gell baced approach to time based scheduling",
   "main": "index.js",
   "scripts": {
