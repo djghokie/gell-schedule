@@ -12,6 +12,12 @@ function fromTimestamp(ts, timeZone) {
 	return fromDate(format(zoned, 'yyyy-MM-dd'), timeZone);
 }
 
+function fromScheduleDay(day, timeZone) {
+	let zoned = utcToZonedTime(ts, timeZone);
+
+	return fromDate(format(zoned, 'yyyy-MM-dd'), timeZone);
+}
+
 function yesterday(timeZone) {
 	// think you want to convert to zoned time first
 	let zoned = sub(utcToZonedTime(Date.now(), timeZone), { days: 1 });
