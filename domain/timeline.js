@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const Schedule  = require('./schedule');
+const { Schedule } = require('./schedule');
 const { TimeBlock } = require('./block');
 
 const { add, sub } = require('date-fns');

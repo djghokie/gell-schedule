@@ -316,4 +316,17 @@ class Schedule extends TimeBlock {
 
 }
 
-module.exports = Schedule;
+function materialize(schedule$={}, klass=Schedule) {
+	const schedule_ = new klass();
+	schedule_.set('start', schedule$.start);
+	schedule_.set('end', schedule$.end);
+	schedule_.set('createdTs', schedule$.createdTs);
+	schedule_.set('udpatedTs', schedule$.updatedTs);
+
+	return schedule_;
+}
+
+module.exports = {
+	Schedule,
+	materialize
+};

@@ -1,8 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const Schedule = require('../../domain/schedule');
-
+const { Schedule } = require('../../domain/schedule');
 const { TimeBlock } = require('../../domain/block');
 
 const { intervalToDuration, add, sub, isEqual } = require('date-fns');
