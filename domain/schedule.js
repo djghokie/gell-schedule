@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { TimeBlock } = require('./block');
+const block = require('./block');
 
 const isWithinInterval = require('date-fns/isWithinInterval');
 const max = require('date-fns/max');
@@ -13,7 +13,7 @@ const isEqual = require('date-fns/isEqual');
  * Represents a block of time where there are no scheduled events; adds attributes for events that
  * "bookend" the available TimeBlock, for use in scheduling
  */
-class AvailableBlock extends TimeBlock {
+class AvailableBlock extends block.TimeBlock {
 
 	get priorEvent() {
 		return this.get('priorEvent');
@@ -41,7 +41,7 @@ class AvailableBlock extends TimeBlock {
  * 		- as opposed to a mechanism that fetches events as needed
  * 	- might be better to have factory functions instead of this class
  */
-class Schedule extends TimeBlock {
+class Schedule extends block.TimeBlock {
 
 	events = [];  // "scheduled" TimeBlocks
 
@@ -316,6 +316,14 @@ class Schedule extends TimeBlock {
 
 }
 
+const model = {
+	extends: [block.model],
+	attributes: {
+		createdTs: 'timestamp',
+		updatedTs: 'timestamp'
+	}
+}
+
 function materialize(schedule$={}, klass=Schedule) {
 	const schedule_ = new klass();
 	schedule_.set('start', schedule$.start);
@@ -328,5 +336,6 @@ function materialize(schedule$={}, klass=Schedule) {
 
 module.exports = {
 	Schedule,
+	model,
 	materialize
 };

@@ -112,6 +112,14 @@ class TimeBlock extends State {
 
 }
 
+const model = {
+	class: TimeBlock,
+	attributes: {
+		start: 'timestamp',
+		end: 'timestamp'
+	}
+}
+
 /**
  * NOTES
  * 	- when scheduling based on user input, you have three time zones to be concerned with
@@ -149,6 +157,7 @@ function fromDuration(ts, duration) {
 
 module.exports = {
 	TimeBlock,
+	model,
 	fromDate,
 	fromDuration
 }
