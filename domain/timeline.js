@@ -17,7 +17,7 @@ const FORMAT = 'yyyy-MM-dd HH:mm';
  */
 class Timeline extends Schedule {
 
-	constructor(ts) {
+	constructor(ts=Date.now()) {
 		assert(ts);
 
 		super({ start: ts, end: ts+1 });  // end has to be greater than start; end not used

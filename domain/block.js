@@ -1,7 +1,3 @@
-/**
- * gell representaion of a time block
- */
-
 const assert = require('assert');
 const _ = require('lodash');
 
@@ -16,7 +12,15 @@ const format = require('date-fns-tz/format');
 
 /**
  * WIP
- * 	- ...
+ * 	- all other schedule representations would be based off of this
+ * 	- may not be any other classes
+ * 	- "factory" functions for other schedule representations
+ * 		- timeline
+ * 		- schedule
+ * 	- projections
+ * 		- iCal
+ * 		- Google Calendar
+ * 		- Dynamodb
  */
 class TimeBlock extends State {
 
@@ -161,16 +165,3 @@ module.exports = {
 	fromDate,
 	fromDuration
 }
-
-/**
- * WIP
- * 	- all other schedule representations would be based off of this
- * 	- may not be any other classes
- * 	- "factory" functions for other schedule representations
- * 		- timeline
- * 		- schedule
- * 	- projections
- * 		- iCal
- * 		- Google Calendar
- * 		- Dynamodb
- */

@@ -4,6 +4,29 @@ const { v4: uuid } = require('uuid');
 const Timeline = require('./timeline');
 
 /**
+ * WIP: combine with session
+ */
+const model = {
+	class: Timeline,
+	attributes: {
+		id: {
+			type: 'uuid',
+			default: z => uuid()
+		},
+		type: 'string',
+		status: 'string',
+		initiatedTs: {
+			type: 'timestamp',
+			default: z => Date.now()
+		},
+		startTs: {
+			type: 'timestamp',
+			default: z => Date.now()
+		},
+	}
+}
+
+/**
  * Merge session attributes into Timeline
  * 
  * WIP: this should be in gell-session/domain/session#merge
@@ -36,15 +59,26 @@ function mergeSession(event_, event$) {
  * WIP: possibly rename to avoid confusion with gell-session EVENT
  */
 function materialize(event$={}) {
-	const event_ = new Timeline(event$.startTs || Date.now());
+	const startTs = event$.startTs || Date.now();
+
+	const event_ = new Timeline(startTs);
 
 	mergeSession(event_, event$);
 
-	event_.set('realm', 'SCHEDULE');
+	/**
+	 * WIP: initial implementations of Timeline do not have a startTs attribute
+	 * 	- this attribute is used for schedule related indicies in dynamodb
+	 * 	- eventually start and end attributes should be replaced
+	 * 		- startTs
+	 * 		- endTs
+	 * 		- start and end can be implemented as projections
+	 */
+	event_.set('startTs', startTs);
 
 	return event_;
 }
 
 module.exports = {
+	model,
 	materialize
 }

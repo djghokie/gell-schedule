@@ -43,6 +43,7 @@ class AvailableBlock extends block.TimeBlock {
  */
 class Schedule extends block.TimeBlock {
 
+	// WIP: this needs to be part of the State
 	events = [];  // "scheduled" TimeBlocks
 
 	/**
