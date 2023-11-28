@@ -15,6 +15,10 @@ const DEFAULT_OPTIONS = {
 }
 
 /**
+ * gell-runtime sequence that schedules events through node-schedule based on an ingress stream.
+ * Intended for runtimes that trigger future events such as timeouts, jobs, etc.  Ingress would
+ * typically be a message queue
+ * 
  * WIP: currently triggers function is optional
  */
 module.exports = function* scheduler(triggersF, deps, options={}) {

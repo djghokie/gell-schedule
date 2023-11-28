@@ -28,6 +28,7 @@ describe('every stream', function() {
 	
 			const $every = every({ hours: 1 }, options);
 	
+			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 5));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 6));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 7));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 8));
@@ -44,6 +45,7 @@ describe('every stream', function() {
 	
 			const $every = every({ hours: 1 }, options);
 	
+			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 5));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 6));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 7));
 			assert.strictEqual($every.next().value, Date.UTC(2023, 10, 3, 8));

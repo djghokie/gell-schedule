@@ -8,7 +8,7 @@ const DEFAULTS = {
 	start: new Date(),
 	end: undefined,
 	increment: { hours: 1 },
-	snapTo: true,
+	snapTo: false,
 	yieldTimestamps: false,
 	f: d => d
 }
@@ -30,7 +30,7 @@ module.exports = function* every(increment={ hours: 1 }, options={}) {
 
 	const { start, end, snapTo, f } = mergedOptions;
 
-	let lastDate = _.isNumber(start) ? new Date(start) : start;
+	const lastDate = _.isNumber(start) ? new Date(start) : start;
 	let last = snapTo ? stepUp(lastDate, increment) : lastDate;
 
 	while (true) {
