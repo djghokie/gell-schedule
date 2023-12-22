@@ -23,6 +23,10 @@ const model = {
 			type: 'timestamp',
 			default: z => Date.now()
 		},
+		endTs: {
+			type: 'timestamp',
+			default: z => Date.now()
+		},
 	}
 }
 
