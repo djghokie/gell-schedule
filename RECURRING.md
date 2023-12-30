@@ -1,5 +1,15 @@
 # Recurring Events
 
+## General Brainstorm
+
+* these things can be recurring
+	- PLAN
+	- INVITATION
+* would you just have recurring plan?
+	- i think no because `resource`s can modify their participation outside of `plan`
+* domain object should be called `schedule` i think
+	* `duration` (ms)
+
 ## Thoughts on Persistence/Querying in Dynamodb
 
 * regular scheduled events are indexed with `startTs` range key
@@ -23,3 +33,15 @@
 ### Time Range Queries with Overlapping Events
 
 * "active" sparse index
+
+## Calendar Querying/Event Generation
+
+* calendar shows date range (day, week, month, etc)
+* recurring event falls within date range if
+	* event startTs < range endTs
+	* event endTs is null or endTs > range startTs
+* what has been implemented so far here?
+    * ./scheduler.js
+	* ./domain/schedule
+
+## Next Event Generation

@@ -1,9 +1,43 @@
 # gell-schedule
 
+_scheduled `session`s using the `gell` framework_
+
 * see `gell-session/domain/CONFERENCE.md` for overlap with `gell-session` conference abstraction
 
-## Brainstorm
+## Concepts
 
+* `event`
+    * could also be called `template` "instance"
+* `template`
+    * used to create scheduled events
+	* basis for recurring events
+* `invitation`
+    * used to associate people and resources to a scheduled event
+	* is a Session that captures the timeline of the invitation process
+	    * ...
+* `resource`
+* `plan`
+* `trigger`
+    * see [trigger.md](./docs//trigger.md) for more
+* `timeline`
+
+## Events
+
+### Schedule
+
+_need to differentiate between `schedule` and `plan`_
+
+* primary mechanism for scheduling future `session`s (`event`s)
+* should be scheduling into some `sink`
+    * `node-schedule` for runtime sequences
+	* `transaction` for persistence
+	* `Schedule` representation
+
+## Brainstorm 
+
+* distringuish between `schedule` and `calendar`
+    * `schedule` represents recurring events
+	* `calendar` represents scheduled events
 * a scheduled event is really just a logical representation of some Session that will happen in the future
     * usually part of a larger Session
 	* for example, a "meeting" may be scheduled for an hour at 1p tomorrow
@@ -46,16 +80,6 @@
 ### Testing
 
 * part of this effort should be a better approach to testing and simulation
-
-## Concepts
-
-* template
-    * used to create scheduled events
-	* basis for recurring events
-* invitation
-    * used to associate people and resources to a scheduled event
-	* is a Session that captures the timeline of the invitation process
-	    * ...
 
 ## Use Cases
 
