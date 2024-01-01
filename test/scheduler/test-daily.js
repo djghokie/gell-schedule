@@ -2,6 +2,9 @@ const assert = require('assert');
 const _ = require('lodash');
 
 const { State } = require('gell');
+const drain = require('gell/stream/drain');
+const { array: arraySink } = require('gell/stream/sink');
+const stream = require('gell/stream/stream');
 
 const scheduler = require('../../scheduler/daily');
 const calendar = require('../../domain/calendar');
@@ -54,6 +57,14 @@ describe('daily scheduler', function() {
 
 			event_ = $scheduler.next().value;
 			assert(_.isUndefined(event_));
+		})
+
+		it('works with stream/sink', async function() {
+			const events = [];
+
+			await drain($scheduler, arraySink(events));
+
+			assert.strictEqual(events.length, 8);
 		})
 	})
 })
