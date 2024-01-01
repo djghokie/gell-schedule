@@ -6,3 +6,9 @@ _represents a schedulable event_
 
 * `duration`
 	* in milliseconds
+	* should be required
+* `startSpec`
+	* optional
+* `recurranceMode`
+	* CONSECUTIVE
+	* OVERLAP

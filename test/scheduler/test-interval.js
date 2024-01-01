@@ -1,7 +1,7 @@
 const assert = require('assert');
 
-const every = require('../date/every');
-const scheduler = require('../scheduler');
+const every = require('../../date/every');
+const scheduler = require('../../scheduler/interval');
 
 describe('scheduler', function() {
 	it('first event', function() {

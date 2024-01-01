@@ -135,6 +135,7 @@ const model = {
  * WIP
  * 	- should original dateString and time zone be stored with TimeBlock?
  * 	- this should be in day module
+ * 	- timeZone shouldn't be required
  */
 function fromDate(dateString, timeZone) {
 	assert(_.isString(dateString));

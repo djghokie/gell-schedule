@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const every = require('./date/every');
+const every = require('../date/every');
 
 /**
  * WIP: spitballing on a approach to scheduling repeating events
