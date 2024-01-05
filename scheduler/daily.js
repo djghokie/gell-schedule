@@ -33,6 +33,10 @@ const DEFAULT_OPTIONS = {
  * 		- probably State
  * 		- i think it makes sense to yield State as caller may wish to add attributes
  * 		- could make it an option to yield images
+ * 	- should template_ be the first argument or should it be a schedule_?
+ * 		- this should either create new events or set schedule attributes on an existing State
+ * 			- passed via options
+ * 			- can be State or Projection
  * 
  * WIP: potential options/variations
  * 	- dont make calendar required
@@ -71,7 +75,8 @@ module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIO
 	assert(template_);
 	calendar.isCalendar(calendar_);
 
-	const { startTs: basis, duration, recurringDays } = template_.snapshot();
+	// WIP: this is really just trying to get the schedule attributes
+	const { recurringStartTs: basis, duration, recurringDays, recurringEndDate } = template_.snapshot();
 	assert(basis);  // WIP: should be some test for valid template
 	assert(duration);  // WIP: should be some test for valid template
 
@@ -102,13 +107,21 @@ module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIO
 	const dailyRepeat = dailyRecurDef.timeAttributes(basis);
 	const { project } = options;
 
+	const scheduleStart = calendarStart < basis ? basis : calendarStart;
+	if (recurringEndDate) {
+		const recurringEndTs = set(new Date(recurringEndDate), dailyRepeat).getTime();
+		var endTs = recurringEndTs < calendarEnd ? recurringEndTs : calendarEnd;
+	} else {
+		var endTs = calendarEnd;
+	}
+
 	/**
 	 * WIP: could use date-fns/eachDayOfInterval here instead
 	 * 	- that could be an iterator as well
 	 * 	- function would be part of the dailyRecurDef
 	 */
-	let startTs = set(calendarStart, dailyRepeat).getTime();
-	while (startTs < calendarEnd) {
+	let startTs = set(scheduleStart, dailyRepeat).getTime();
+	while (startTs < endTs) {
 		if (shouldSchedule(startTs)) {
 			const event_ = new Projection(template_);
 			event_.reflect(...project);

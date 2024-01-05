@@ -7,6 +7,9 @@ const {
 	set,
 	add,
 
+	startOfDay,
+	endOfDay,
+
 	startOfMonth,
 	endOfMonth,
 } = require('date-fns');
@@ -33,20 +36,14 @@ function isCalendar(calendar_) {
 	assert(endTs > startTs, 'calendar startTs must be before endTs');
 }
 
-/**
- * WIP: placeholder for calendar domain
- * 	- this would replace (potentially) block abstraction
- * 	- remove ScheduleDate abstraction
- */
-
-function day(dayString, timeZone) {
-	assert(_.isString(dayString), `string representing day is required`);
+function day(date=Date.now(), timeZone) {
+	const basis = new Date(date);
 
 	if (timeZone) throw new Error('NYI');
 
 	// const startTs = parse(dayString);
-	const startTs = set(new Date(dayString), { hours: 0, minutes: 0, seconds: 0, milliseconds: 0 }).getTime();
-	const endTs = add(startTs, { hours: 24 }).getTime();  // NOTE: adding day doesnt seem to work
+	const startTs = startOfDay(basis).getTime();
+	const endTs = endOfDay(startTs).getTime();
 
 	return materialize({
 		startTs,
