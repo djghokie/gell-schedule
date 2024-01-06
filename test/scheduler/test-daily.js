@@ -7,7 +7,8 @@ const { array: arraySink } = require('gell/stream/sink');
 
 const scheduler = require('../../scheduler/daily');
 const calendar = require('../../domain/calendar');
-const { assertEvent } = require('../../ut/assert');
+const schedule = require('../../recurring/domain/schedule');
+const { assertEvent, assertTimestamp } = require('../../ut/assert');
 
 describe('daily scheduler', function() {
 	let template_, calendar_, $scheduler;
@@ -16,6 +17,24 @@ describe('daily scheduler', function() {
 		template_ = new State();
 		template_.set('recurringStartTs', new Date('12/15/2023 10:45'));
 		template_.set('duration', 1000*60*60*1.5);
+	})
+
+	// test fewest options possible
+	describe('simple', function() {
+		beforeEach(function() {
+			template_ = schedule.starting('12/15/2023 10:45')
+	
+			calendar_ = calendar.week('1/27/2024');
+
+			$scheduler = scheduler(template_, calendar_);
+		})
+
+		it('yields correct first date', function() {
+			let event_ = $scheduler.next().value;
+
+			assertTimestamp.same(event_.get('startTs'), '1/21/2024 10:45');
+			assert(_.isUndefined(event_.get('endTs')))
+		})
 	})
 
 	describe('specific days', function() {

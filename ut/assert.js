@@ -57,6 +57,9 @@ const assertEvent = {
 
 		const event$ = _.isFunction(event.snapshot) ? event.snapshot() : event;
 
+		assert(event$.startTs, 'startTs not defined by event');
+		assert(event$.endTs, 'endTs not defined by event');
+
 		assertTimestamp.same(event$.startTs, start);
 		
 		if (_.isNumber(endOrDuration) || _.isString(endOrDuration) || _.isDate(endOrDuration))

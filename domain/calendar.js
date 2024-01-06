@@ -10,6 +10,9 @@ const {
 	startOfDay,
 	endOfDay,
 
+	startOfWeek,
+	endOfWeek,
+
 	startOfMonth,
 	endOfMonth,
 } = require('date-fns');
@@ -57,8 +60,8 @@ function week(date, timeZone) {
 	if (timeZone) throw new Error('NYI');
 
 	// const startTs = parse(dayString);
-	const startTs = set(basis, { dayOfWeek: 0, hours: 0, minutes: 0, seconds: 0, milliseconds: 0 }).getTime();
-	const endTs = add(startTs, { days: 7 }).getTime();
+	const startTs = startOfWeek(basis).getTime();
+	const endTs = endOfWeek(startTs).getTime();
 
 	return materialize({
 		startTs,

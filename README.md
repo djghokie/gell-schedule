@@ -6,6 +6,9 @@ _scheduled `session`s using the `gell` framework_
 
 ## Concepts
 
+* `plan`
+    * _currently refers to both an event and a domain_
+	* refers to an `event`
 * `event`
     * could also be called `template` "instance"
 * `template`
@@ -16,10 +19,11 @@ _scheduled `session`s using the `gell` framework_
 	* is a Session that captures the timeline of the invitation process
 	    * ...
 * `resource`
-* `plan`
 * `trigger`
     * see [trigger.md](./docs//trigger.md) for more
 * `timeline`
+* `schedule`
+	* defines how events repeat
 
 ## Events
 
