@@ -67,9 +67,9 @@ exports.action = async function(event) {
 	assert(planKey, 'planKey is required');
 	assert(resourceId, 'resourceId is required');
 
-	const { $lookup } = deps.resolve('$lookup', 'store');
+	const { store } = deps.resolve('store');
 	
-	const plan$ = await $lookup.next(planKey).value;
+	const plan$ = await store.lookup(planKey);
 	assert(plan$, `plan (${JSON.stringify(planKey)}) not found`);
 	
 	const resource_ = materialize.all({ id: resourceId });

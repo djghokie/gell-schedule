@@ -14,12 +14,12 @@ describe('invite event', function() {
 	let event, resource_, plan_;
 
 	beforeEach(async function() {
-		const [$scenario] = init(scheduleScenario('dan', this.deps));
+		const $scenario = scheduleScenario('dan', '1000', this.deps);
+
+		plan_ = (await $scenario.next({ parentId: '1000' })).value;
 
 		resource_ = new State();
 		resource_.set('id', '2000');
-
-		plan_ = await $scenario.next({ parentId: '1000' }).value;
 
 		event = {
 			deps: this.deps,
@@ -106,8 +106,6 @@ describe('invite event', function() {
 		})
 
 		it('saves invitation', async function() {
-console.debug('######', this.store.snapshot());
-
 			await invite.effect(event);
 
 			const invitation$ = this.store.lastSaved;

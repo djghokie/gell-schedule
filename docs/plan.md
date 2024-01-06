@@ -24,10 +24,3 @@
 	* video conference
 	* vacation itinerary
 * can `plan` be a `template`?
-
-### Event
-
-_refers to `plan` event_
-
-* really isn't any logic here
-* just initiating a session

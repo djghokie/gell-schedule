@@ -12,9 +12,9 @@ describe('schedule event', function() {
 	let event, plan_;
 
 	beforeEach(async function() {
-		const [$scenario] = init(scheduleScenario('dan', this.deps));
+		const $scenario = scheduleScenario('dan', '1000', this.deps);
 
-		plan_ = await $scenario.next({ parentId: '1000' }).value;
+		plan_ = (await $scenario.next({ parentId: '1000' })).value;
 
 		event = {
 			deps: this.deps,

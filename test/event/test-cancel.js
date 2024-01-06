@@ -1,9 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const { State, DependencyContainer } = require('gell');
-const { init } = require('gell/future');
-const put = require('gell-aws-dynamodb/mock/put');
+const { State } = require('gell');
 
 const cancel = require('../../event/cancel');
 
@@ -13,12 +11,12 @@ describe('cancel event', function() {
 	let event, resource_, plan_;
 
 	beforeEach(async function() {
-		const [$scenario] = init(scheduleScenario('dan', this.deps));
+		const $scenario = scheduleScenario('dan', '1000', this.deps);
+
+		plan_ = (await $scenario.next({ parentId: '1000' })).value;
 
 		resource_ = new State();
 		resource_.set('id', '2000');
-
-		plan_ = await $scenario.next({ parentId: '1000' }).value;
 
 		event = {
 			deps: this.deps,
