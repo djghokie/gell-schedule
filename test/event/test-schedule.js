@@ -66,7 +66,7 @@ describe('schedule event', function() {
 
 			await schedule.action(event);
 
-			assert.strictEqual(this.store.items.length, 2);
+			assert.strictEqual(this.store.saved.length, 2);
 
 			const event$ = this.store.lastSaved;
 
@@ -118,7 +118,7 @@ describe('schedule event', function() {
 
 			await schedule.effect(event);
 
-			assert.strictEqual(this.store.items.length, 2);
+			assert.strictEqual(this.store.saved.length, 2);
 
 			const event$ = this.store.lastSaved;
 

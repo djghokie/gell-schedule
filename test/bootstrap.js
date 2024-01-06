@@ -2,21 +2,25 @@ process.env.DYNAMODB_PREFIX = 'local';
 
 const runtime = require('gell-runtime/mocha');
 
-const { dependencies: storeDependencies} = require('./store');
+const Store = require('gell-aws-dynamodb/mock/store');
 
-// const storeF = require('../ut/store');
+exports.mochaGlobalSetup = z => {}
+exports.mochaGlobalTeardown = z => {}
 
-exports.mochaGlobalSetup = z => {
-	// console.debug('$$$$$$', 'global')
-}
+class TempStore extends Store {
 
-exports.mochaGlobalTeardown = z => {
-	// console.debug('$$$$$$', 'tear down')
+	get lastSaved() {
+		return this.saved[this.saved.length - 1]
+	}
+
+	set lastSaved(s$) {
+		this.set('lastSaved', s$);
+	}
+
 }
 
 function setupContext(...args) {
-	const { store, $lookup, $persist } = storeDependencies();
-
+	const store = new TempStore('parentId', 'id');
 	this.store = store;
 
 	this.deps = this.deps.branch({
@@ -24,8 +28,9 @@ function setupContext(...args) {
 			send: z => Promise.resolve()
 		},
 
-		$lookup,
-		$persist
+		$lookup: store.$get,
+		$persist: store.$put,
+		store
 	});
 }
 

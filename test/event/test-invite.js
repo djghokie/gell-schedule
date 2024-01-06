@@ -24,17 +24,14 @@ describe('invite event', function() {
 		event = {
 			deps: this.deps,
 			user: 'dan',
-			source: {
-				params: {
-				},
-			},
+			params: {},
 		}
 	})
 
 	describe('action', function() {
 		beforeEach(function() {
-			event.source.params.resourceId = resource_.get('id');
-			event.source.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') };
+			event.params.resourceId = resource_.get('id');
+			event.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') };
 		})
 
 		it('returns invitation', async function() {
@@ -59,7 +56,7 @@ describe('invite event', function() {
 		})
 
 		it('saves invitation context', async function() {
-			event.source.params.context = {
+			event.params.context = {
 				name: 'Suburban',
 				capacity: 6
 			}
@@ -80,7 +77,7 @@ describe('invite event', function() {
 				$persist
 			});
 
-			event.source.params.context = {
+			event.params.context = {
 				name: 'Suburban',
 				capacity: 6
 			}
@@ -109,6 +106,8 @@ describe('invite event', function() {
 		})
 
 		it('saves invitation', async function() {
+console.debug('######', this.store.snapshot());
+
 			await invite.effect(event);
 
 			const invitation$ = this.store.lastSaved;
@@ -123,7 +122,7 @@ describe('invite event', function() {
 		})
 
 		it('saves invitation context', async function() {
-			event.source.params.context = {
+			event.params.context = {
 				name: 'Suburban',
 				capacity: 6
 			}
@@ -137,8 +136,8 @@ describe('invite event', function() {
 		})
 
 		it('schedules invitation explicitly', async function() {
-			event.source.params.startTs = startTs;
-			event.source.params.endTs = startTs + 10000;
+			event.params.startTs = startTs;
+			event.params.endTs = startTs + 10000;
 
 			await invite.effect(event);
 

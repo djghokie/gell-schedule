@@ -46,7 +46,7 @@ describe('plan event', function() {
 		it('saves session', async function() {
 			await plan.action(event);
 
-			assert.strictEqual(this.store.items.length, 1);
+			assert.strictEqual(this.store.saved.length, 1);
 
 			const plan$ = this.store.lastSaved;
 
@@ -106,7 +106,7 @@ describe('plan event', function() {
 		it('saves session', async function() {
 			await plan.effect(event);
 
-			assert.strictEqual(this.store.items.length, 1);
+			assert.strictEqual(this.store.saved.length, 1);
 
 			const plan$ = this.store.lastSaved;
 
