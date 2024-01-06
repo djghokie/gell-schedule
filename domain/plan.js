@@ -1,23 +1,30 @@
-const assert = require('assert');
-
+const javascript = require('gell-domain/binding/javascript');
+const { alias } = require('gell-domain/binding/attributes');
 const session = require('gell-session/domain/session');
+const event = require('./event');
 
-/**
- * Materialize INVITATION session State
- */
-function materialize(plan$={}) {
-	const plan_ = session.materialize(plan$);
-	plan_.set('conferenceId', plan$.conferenceId || plan_.id);
-	plan_.set('realm', 'SCHEDULE');
-	plan_.set('initiatorId', plan$.initiatorId);
-	plan_.set('status', plan$.status || 'INITIATED');
-	plan_.set('template', plan$.template);
+const model = {
+	extends: [session.model],
 
-	plan_.set('updatedTs', plan$.updatedTs || plan_.get('initiatedTs'));
-
-	return plan_;
+	attributes: {
+		realm: {
+			type: 'string',
+			default: 'SCHEDULE'
+		},
+		status: {
+			type: 'string',
+			default: 'INITIATED'
+		},
+		conferenceId: {
+			type: 'uuid',
+			derive: alias('id')
+		},
+		...event.scheduleAttributes,
+	}
 }
 
 module.exports = {
-	materialize
+	model,
+
+	materialize: plan$ => javascript.materialize(plan$, model)
 }

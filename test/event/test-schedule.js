@@ -1,7 +1,6 @@
 const assert = require('assert');
 
 const { State } = require('gell');
-const { init } = require('gell/future');
 const session = require('gell-session/domain/session');
 
 const schedule = require('../../event/schedule');

@@ -1,14 +1,8 @@
 # Plan
 
-## Brainstorm
+_represents a session for a planning a future event_
 
-* "plan an event"
-* could be a reservation or itinerary or other
-* start to collect information needed
-* can be scheduled
-* alternative names
-	* `schedule`
-		* "a schedule of events"
+* NOTE: there is no compelling reason right now for this to be a separate domain object
 
 ### Plan vs Template
 
