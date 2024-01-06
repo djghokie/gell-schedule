@@ -92,7 +92,7 @@ module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIO
 	calendar.isCalendar(calendar_);
 
 	// WIP: this is really just trying to get the schedule attributes
-	const { recurringStartTs: basis, duration, recurringDays, recurringEndDate } = template_.snapshot();
+	const { basis, duration, recurringDays, recurringEndDate } = template_.snapshot();
 	assert(basis);  // WIP: should be some test for valid template
 
 	const { startTs: calendarStart, endTs: calendarEnd } = calendar_.snapshot();

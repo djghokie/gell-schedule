@@ -3,6 +3,15 @@ const { v4: uuid } = require('uuid');
 
 const Timeline = require('./timeline');
 
+const scheduleAttributes = {
+	startTs: {
+		type: 'timestamp',
+	},
+	endTs: {
+		type: 'timestamp',
+	},
+}
+
 /**
  * WIP: combine with session
  */
@@ -19,14 +28,7 @@ const model = {
 			type: 'timestamp',
 			default: z => Date.now()
 		},
-		startTs: {
-			type: 'timestamp',
-			default: z => Date.now()
-		},
-		endTs: {
-			type: 'timestamp',
-			default: z => Date.now()
-		},
+		...scheduleAttributes
 	}
 }
 
@@ -85,5 +87,6 @@ function materialize(event$={}) {
 
 module.exports = {
 	model,
+	scheduleAttributes, // WIP: temp
 	materialize
 }

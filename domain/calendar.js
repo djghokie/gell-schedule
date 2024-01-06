@@ -4,9 +4,6 @@ const _ = require('lodash');
 const javascript = require('gell-domain/binding/javascript');
 
 const {
-	set,
-	add,
-
 	startOfDay,
 	endOfDay,
 

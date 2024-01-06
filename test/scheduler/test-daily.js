@@ -15,7 +15,7 @@ describe('daily scheduler', function() {
 
 	beforeEach(function() {
 		template_ = new State();
-		template_.set('recurringStartTs', new Date('12/15/2023 10:45'));
+		template_.set('basis', new Date('12/15/2023 10:45'));
 		template_.set('duration', 1000*60*60*1.5);
 	})
 

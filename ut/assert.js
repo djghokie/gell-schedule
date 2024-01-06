@@ -2,6 +2,7 @@ const assert = require('assert');
 const _ = require('lodash');
 
 const {
+	isValid,
 	isSameDay,
 	isSameHour,
 	add,
@@ -18,6 +19,10 @@ function dateFromArg(arg) {
 }
 
 const assertTimestamp = {
+	valid: ts => {
+		assert(_.isNumber(ts) && !isNaN(ts) && isValid(ts), `value ${ts} is not a valid timestamp`);
+	},
+
 	/**
 	 * WIP:
 	 * 

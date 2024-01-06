@@ -5,13 +5,21 @@
 
 const javascript = require("gell-domain/binding/javascript");
 
-const model = {
-	attributes: {
-		recurringStartTs: {
-			type: 'timestamp',
-			description: "timestamp indicating the start of the schedule"
-		},
+const session = require('gell-session/domain/session');
 
+const model = {
+	extends: [session.model],
+
+	attributes: {
+		title: 'string',
+		timePeriod: {
+			type: 'enum',
+			enum: ['HOURLY', 'DAILY', 'WEEKLY', 'MONTHLY'],  // WIP; spitballing here
+		},
+		basis: {
+			type: 'timestamp',
+			description: "along with timePeriod, used to determine when an event will be scheduled"
+		},
 		// WIP: is this needed?  should be on event template?
 		duration: {
 			type: 'duration',
@@ -26,7 +34,7 @@ function materialize(schedule$) {
 
 function starting(date=Date.now(), duration) {
 	return materialize({
-		recurringStartTs: new Date(date),
+		basis: new Date(date),
 		duration,
 	});
 }
