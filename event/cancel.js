@@ -1,17 +1,9 @@
 const assert = require('assert');
-const _ = require('lodash');
-
-const materialize = require('gell/state/materialize');
 
 const validate = require('gell-session/validate');
 
-exports.action = async function(event) {
-}
-
 /**
- * Cancels a schedulable session
- * 
- * WIP: this should apply to PLANs, INVITATIONS, etc
+ * Cancels an event
  * 
  * WIP: this should use the workflow abstraction
  * 
@@ -25,19 +17,16 @@ exports.action = async function(event) {
 exports.effect = async function(event) {
 	validate.basic(event);
 
-	const { deps, plan_, target_, source } = event;
-	assert(deps, 'deps must be associated with event');
-	assert(target_, 'target_ is required');
-	assert(source, 'source is required');
+	const { params={}, context={}, deps } = event;
+	
+	const { updateOperation='session.cancel' } = params;
 
-	const { $persist } = await deps.resolve('$persist');
+	const { target_, $txn } = context;
+	assert(target_, 'target_ session is required');
 
 	target_.set('status', 'CANCELED');
 
-	const context = _.get(source, "params.context");
-	if (context !== undefined) materialize.all(context, target_);
-
-	await $persist.next(target_);
+	if ($txn) $txn.next({ name: updateOperation, key: target_ });
 
 	return target_;
 }

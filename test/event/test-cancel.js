@@ -1,30 +1,32 @@
 const assert = require('assert');
-const _ = require('lodash');
-
-const { State } = require('gell');
 
 const cancel = require('../../event/cancel');
 
 const scheduleScenario = require('../../scenario/schedule');
 
 describe('cancel event', function() {
-	let event, resource_, plan_;
+	let event, plan_;
 
 	beforeEach(async function() {
 		const $scenario = scheduleScenario('dan', '1000', this.deps);
 
 		plan_ = (await $scenario.next({ parentId: '1000' })).value;
 
-		resource_ = new State();
-		resource_.set('id', '2000');
+		event = this.event();
 
-		event = {
-			deps: this.deps,
-			user: 'dan',
-			source: {
-				params: {
-				},
-			},
+		event.context = {
+			target_: plan_
+		}
+
+		this.store.writeOptions.namedOperations = {
+			'session.cancel': (item, { startTs, endTs }) => {
+				assert(item);
+
+				const now = Date.now();
+
+				item.status = 'CANCELED';
+				item.updatedTs = now;
+			}
 		}
 	})
 
@@ -35,7 +37,11 @@ describe('cancel event', function() {
 			})
 			
 			it('saves updated plan', async function() {
+				const $txn = this.store.write();
+				event.context.$txn = $txn;
+
 				await cancel.effect(event);
+				await $txn.return().value
 
 				const plan$ = this.store.lastSaved;
 				assert.strictEqual(plan$.id, plan_.get('id'));
