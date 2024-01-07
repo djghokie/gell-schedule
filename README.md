@@ -6,42 +6,42 @@ _scheduled `session`s using the `gell` framework_
 
 ## Concepts
 
-* `plan`
-    * _currently refers to both an event and a domain_
-	* refers to an `event`
 * `event`
+	* future `session` that can be scheduled
     * could also be called `template` "instance"
-* `template`
-    * used to create scheduled events
-	* basis for recurring events
-* `invitation`
-    * used to associate people and resources to a scheduled event
-	* is a Session that captures the timeline of the invitation process
-	    * ...
 * `resource`
+	* person or thing that can participate in an `event`
+* `invitation`
+    * used to associate `resource`s to an `event`
+* `plan`
+	* `session` capturing activity related to planning one or more `event`s
+* `template`
+    * captures common `event` attributes for a series of `event`s
+	* provides basis for recurring `event`s
+	* cannot be scheduled
+* `schedule`
+	* defines time-related attributes used to generate repeating `event`s
+* `calendar`
+	* time range bounded by a start and end time
+	* can be named i.e. "March 2023"
+* `timeline`
+	* collection of related `event`s
 * `trigger`
     * see [trigger.md](./docs//trigger.md) for more
-* `timeline`
-* `schedule`
-	* defines how events repeat
 
 ## Events
 
-### Schedule
+* `schedule`
+* `cancel`
 
-_need to differentiate between `schedule` and `plan`_
+## Working with Time Zones
 
-* primary mechanism for scheduling future `session`s (`event`s)
-* should be scheduling into some `sink`
-    * `node-schedule` for runtime sequences
-	* `transaction` for persistence
-	* `Schedule` representation
+### Scheduling
+
+* time zone should be associated with `resource`
 
 ## Brainstorm 
 
-* distringuish between `schedule` and `calendar`
-    * `schedule` represents recurring events
-	* `calendar` represents scheduled events
 * a scheduled event is really just a logical representation of some Session that will happen in the future
     * usually part of a larger Session
 	* for example, a "meeting" may be scheduled for an hour at 1p tomorrow

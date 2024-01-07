@@ -82,6 +82,13 @@ function materialize(event$={}) {
 	event_.set('startTs', startTs);
 	event_.set('endTs', event$.endTs);
 
+	/**
+	 * WIP: legacy Timeline events; not sure what to do with these
+	 */
+	// event_.deriveFormattedAttribute('scheduleDate', '_start', 'yyyy-MM-dd');
+	// event_.formattedDateAttribute('formatted', 'start', FORMAT);
+	// event_.formattedDateAttribute('formatted', 'end', FORMAT);
+
 	return event_;
 }
 

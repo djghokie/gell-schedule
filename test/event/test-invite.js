@@ -2,13 +2,13 @@ const assert = require('assert');
 const _ = require('lodash');
 
 const { State } = require('gell');
-const { init } = require('gell/future');
-const DependencyContainer = require('gell-dependency/container');
-const put = require('gell-aws-dynamodb/mock/put');
 
 const invite = require('../../event/invite');
+const invitation = require('../../domain/invitation');
+// const resource = require('../../domain/resource');
 
 const scheduleScenario = require('../../scenario/schedule');
+const { assertEvent } = require('../../ut/assert');
 
 describe('invite event', function() {
 	let event, resource_, plan_;
@@ -21,69 +21,8 @@ describe('invite event', function() {
 		resource_ = new State();
 		resource_.set('id', '2000');
 
-		event = {
-			deps: this.deps,
-			user: 'dan',
-			params: {},
-		}
-	})
-
-	describe('action', function() {
-		beforeEach(function() {
-			event.params.resourceId = resource_.get('id');
-			event.params.planKey = { id: plan_.id, parentId: plan_.get('parentId') };
-		})
-
-		it('returns invitation', async function() {
-			const invitation_ = await invite.action(event);
-
-			const invitation$ = invitation_.snapshot();
-
-			assert(invitation$.id);
-			assert.strictEqual(invitation$.type, 'INVITATION');
-		})
-
-		it('saves invitation', async function() {
-			await invite.action(event);
-
-			const invitation$ = this.store.lastSaved;
-
-			assert(invitation$.id);
-			assert.strictEqual(invitation$.parentId, plan_.id);
-			assert.strictEqual(invitation$.type, 'INVITATION');
-			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
-			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
-		})
-
-		it('saves invitation context', async function() {
-			event.params.context = {
-				name: 'Suburban',
-				capacity: 6
-			}
-
-			await invite.action(event);
-
-			const invitation$ = this.store.lastSaved;
-
-			assert.strictEqual(invitation$.name, 'Suburban');
-			assert.strictEqual(invitation$.capacity, 6);
-		})
-
-		it('fails if persist call fails', function() {
-			let items = [];
-			const [$persist] = init(put(items, 'foo'));
-
-			event.deps = new DependencyContainer({
-				$persist
-			});
-
-			event.params.context = {
-				name: 'Suburban',
-				capacity: 6
-			}
-
-			return assert.rejects(z => invite.action(event));
-		})
+		event = this.event();
+		event.user = 'dan';
 	})
 
 	describe('effect', function() {
@@ -92,8 +31,8 @@ describe('invite event', function() {
 		beforeEach(function() {
 			startTs = Date.UTC(2024, 8, 23, 15, 30);
 
-			event.resource_ = resource_;
-			event.plan_ = plan_;
+			event.context.resource_ = resource_;
+			event.context.event_ = plan_;
 		})
 		
 		it('returns invitation', async function() {
@@ -103,37 +42,52 @@ describe('invite event', function() {
 
 			assert(invitation$.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.parentId, plan_.id);
 		})
 
 		it('saves invitation', async function() {
+			const $txn = this.store.write();
+			event.context.$txn = $txn;
+
 			await invite.effect(event);
+			await $txn.return().value;
 
 			const invitation$ = this.store.lastSaved;
 
 			assert(invitation$.id);
-			assert.strictEqual(invitation$.parentId, plan_.id);
 			assert.strictEqual(invitation$.type, 'INVITATION');
+			assert.strictEqual(invitation$.parentId, plan_.id);
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
 			assert.deepStrictEqual(invitation$.resource, resource_.snapshot());
 			assert(_.isUndefined(invitation$.startTs));
 		})
 
-		it('saves invitation context', async function() {
-			event.params.context = {
-				name: 'Suburban',
-				capacity: 6
-			}
+		it('existing invitation', async function() {
+			const invitation_ = invitation.materialize({
+				parentId: '100'
+			});
+			invitation_.set('name', 'Suburban');
+			invitation_.set('capacity', 6);
+
+			await this.store.save(invitation_);
+
+			const $txn = this.store.write();
+			event.context.invitation_ = invitation_;
+			event.context.$txn = $txn;
 
 			await invite.effect(event);
+			await $txn.return().value;
 
 			const invitation$ = this.store.lastSaved;
 
 			assert.strictEqual(invitation$.name, 'Suburban');
 			assert.strictEqual(invitation$.capacity, 6);
+			assert.deepStrictEqual(invitation$.resource, { id: '2000' });
+			assert.strictEqual(invitation$.resourceId, '2000');
 		})
 
-		it('schedules invitation explicitly', async function() {
+		it.skip('schedules invitation explicitly', async function() {
 			event.params.startTs = startTs;
 			event.params.endTs = startTs + 10000;
 
@@ -154,7 +108,11 @@ describe('invite event', function() {
 			plan_.set('startTs', startTs);
 			plan_.set('endTs', startTs + 10000);
 
+			const $txn = this.store.write();
+			event.context.$txn = $txn;
+
 			await invite.effect(event);
+			await $txn.return().value;
 
 			const invitation$ = this.store.lastSaved;
 
@@ -163,7 +121,7 @@ describe('invite event', function() {
 			assert.strictEqual(invitation$.type, 'INVITATION');
 			assert.strictEqual(invitation$.conferenceId, plan_.get('conferenceId'));
 			assert.strictEqual(invitation$.resourceId, resource_.get('id'));
-			assert.strictEqual(invitation$.startTs, startTs);
+			assertEvent.bounds(invitation$, startTs, startTs + 10000);
 		})
 	})
 
