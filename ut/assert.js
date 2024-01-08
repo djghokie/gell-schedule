@@ -2,6 +2,7 @@ const assert = require('assert');
 const _ = require('lodash');
 
 const {
+	isValid,
 	isSameDay,
 	isSameHour,
 	add,
@@ -18,6 +19,10 @@ function dateFromArg(arg) {
 }
 
 const assertTimestamp = {
+	valid: ts => {
+		assert(_.isNumber(ts) && !isNaN(ts) && isValid(ts), `value ${ts} is not a valid timestamp`);
+	},
+
 	/**
 	 * WIP:
 	 * 
@@ -56,6 +61,9 @@ const assertEvent = {
 		assert(!_.isUndefined(endOrDuration), 'endOrDuration is undefined');
 
 		const event$ = _.isFunction(event.snapshot) ? event.snapshot() : event;
+
+		assert(event$.startTs, 'startTs not defined by event');
+		assert(event$.endTs, 'endTs not defined by event');
 
 		assertTimestamp.same(event$.startTs, start);
 		

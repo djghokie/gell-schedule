@@ -6,10 +6,9 @@ const { init } = require('gell/future');
 const dispatcher = require('gell-session/dispatcher');
 const user = require('gell-session/user');
 
-const { State } = require('gell');
-const plan = require('../event/plan');
+const plan = require('../domain/plan');
 
-module.exports = function* scheduleScenario(planner, deps) {
+module.exports = async function* scheduleScenario(planner, parentId, deps) {
 	assert(!_.isUndefined(planner), 'planner is required');
 	assert(deps, 'deps is required');
 
@@ -19,21 +18,14 @@ module.exports = function* scheduleScenario(planner, deps) {
 
 	const [$user] = init(user(planner, deps.branch({ $dispatcher })));
 
-	// WIP: this would keep scenario state
-	let args = yield new State();
+	const { store } = deps.resolve('store');
 
-	const { parentId } = args || {};
-	const planParams = {
-		parentId
-		// startTs: Date.now(),
-		// duration: 1000,
-	}
+	const plan_ = plan.materialize({
+		parentId,
+		initiatorId: planner.id
+	});
 
-	const _plan = $user.next({ name: 'plan', params: planParams }).value;
-	
-	yield _plan;
+	await store.save(plan_);
 
-	// yield _plan.then(request_ => {
-	// 	return $user.next({ name: 'launch', params: { sessionId: request_.id} }).value;
-	// }) 
+	yield plan_;
 }

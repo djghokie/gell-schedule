@@ -3,6 +3,15 @@ const { v4: uuid } = require('uuid');
 
 const Timeline = require('./timeline');
 
+const scheduleAttributes = {
+	startTs: {
+		type: 'timestamp',
+	},
+	endTs: {
+		type: 'timestamp',
+	},
+}
+
 /**
  * WIP: combine with session
  */
@@ -19,14 +28,7 @@ const model = {
 			type: 'timestamp',
 			default: z => Date.now()
 		},
-		startTs: {
-			type: 'timestamp',
-			default: z => Date.now()
-		},
-		endTs: {
-			type: 'timestamp',
-			default: z => Date.now()
-		},
+		...scheduleAttributes
 	}
 }
 
@@ -78,11 +80,20 @@ function materialize(event$={}) {
 	 * 		- start and end can be implemented as projections
 	 */
 	event_.set('startTs', startTs);
+	event_.set('endTs', event$.endTs);
+
+	/**
+	 * WIP: legacy Timeline events; not sure what to do with these
+	 */
+	// event_.deriveFormattedAttribute('scheduleDate', '_start', 'yyyy-MM-dd');
+	// event_.formattedDateAttribute('formatted', 'start', FORMAT);
+	// event_.formattedDateAttribute('formatted', 'end', FORMAT);
 
 	return event_;
 }
 
 module.exports = {
 	model,
+	scheduleAttributes, // WIP: temp
 	materialize
 }
