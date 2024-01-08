@@ -31,8 +31,10 @@ describe('invite event', function() {
 		beforeEach(function() {
 			startTs = Date.UTC(2024, 8, 23, 15, 30);
 
-			event.context.resource_ = resource_;
-			event.context.event_ = plan_;
+			event.context = {
+				resource_,
+				event_: plan_
+			}
 		})
 		
 		it('returns invitation', async function() {
