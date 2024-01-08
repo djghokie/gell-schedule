@@ -80,6 +80,7 @@ function materialize(event$={}) {
 	 * 		- start and end can be implemented as projections
 	 */
 	event_.set('startTs', startTs);
+	event_.set('duration', event$.duration);
 	event_.set('endTs', event$.endTs);
 
 	/**

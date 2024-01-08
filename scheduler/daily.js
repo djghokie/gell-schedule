@@ -1,7 +1,5 @@
 const assert = require('assert');
 
-const Projection = require('gell/lib/projection');
-
 const {
 	getHours,
 	getMinutes,
@@ -11,6 +9,7 @@ const {
 } = require('date-fns');
 
 const calendar = require('../domain/calendar');
+const event = require('../domain/event');
 const { endTs: endAttribute } = require('../domain/attributes');
 
 const DAYS_OF_WEEK = [
@@ -24,7 +23,6 @@ const DAYS_OF_WEEK = [
 ]
 
 const DEFAULT_OPTIONS = {
-	project: []
 }
 
 /**
@@ -34,18 +32,9 @@ const DEFAULT_OPTIONS = {
  * 		- probably State
  * 		- i think it makes sense to yield State as caller may wish to add attributes
  * 		- could make it an option to yield images
- * 	- should template_ be the first argument or should it be a schedule_?
- * 		- this should either create new events or set schedule attributes on an existing State
- * 			- passed via options
- * 			- can be State or Projection
- * 		- duration attribute on schedule would be optional
- * 
- * WIP: template_ vs schedule_
- * 	- idea here is that we are generating new events from a template
- * 	- currently creates a projection of the template
- * 		- then set startTs and endTs
- * 		- not very flexible
- * 	- options are as follows
+ * 	- overlap with schedule event
+ * 		- i think eventually schedule event would create scheduler
+ * 	- yield custom events; options are as follows
  * 		- pass in Projection as option
  * 			- is this a factory?
  * 		- pass in a gell-domain model that can be materializes
@@ -73,26 +62,19 @@ const DEFAULT_OPTIONS = {
  * 	- all this needs to be tested
  * 	- this might prompt a switch to Luxon date library which has better support for time zones
  * 
- * WIP: recurring spec
- * 	- this would specify how often an event recurs
- * 	- not sure if this should be a template attribute or an option
- * 	- this uses "recurringDays" but it should be generic to the time period
- * 		- "recurringSpec"
- * 
  * ADDITIONAL NOTES
- * 	- yields event States
  * 	- this is a stream, and should work with gell stream features
  * 
- * @param {*} template_ 
+ * @param {*} schedule_ 
  * @param {*} calendar_ 
  * @param {*} options 
  */
-module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIONS) {
-	assert(template_);
+module.exports = function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIONS) {
+	assert(schedule_);
 	calendar.isCalendar(calendar_);
 
 	// WIP: this is really just trying to get the schedule attributes
-	const { basis, duration, recurringDays, recurringEndDate } = template_.snapshot();
+	const { basis, duration, recurringDays, recurringEndDate } = schedule_.snapshot();
 	assert(basis);  // WIP: should be some test for valid template
 
 	const { startTs: calendarStart, endTs: calendarEnd } = calendar_.snapshot();
@@ -120,7 +102,7 @@ module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIO
 	}
 
 	const dailyRepeat = dailyRecurDef.timeAttributes(basis);
-	const { project, projection_ } = options;
+	const { projection_ } = options;
 
 	const scheduleStart = calendarStart < basis ? basis : calendarStart;
 	if (recurringEndDate) {
@@ -145,13 +127,14 @@ module.exports = function* scheduler(template_, calendar_, options=DEFAULT_OPTIO
 
 				yield projection_.snapshot();
 			} else {
-				const event_ = new Projection(template_);
-				event_.reflect(...project);
-				event_.set('startTs', startTs);
-				event_.set('duration', duration);
+				const event_ = event.materialize({
+					startTs,
+					duration,
+				})
+
 				event_.set('endTs', endAttribute);
-		
-				yield event_
+
+				yield event_;
 			}
 		}
 
