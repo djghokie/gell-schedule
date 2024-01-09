@@ -30,6 +30,13 @@ const model = {
 		resource: {
 			type: 'complex'
 		},
+		persona: {
+			type: '',
+			description: 'categorizes the resources within the context of the event; name could change to "role"'
+		},
+		recurringId: {
+			type: 'complex'
+		},
 		...event.scheduleAttributes,
 	}
 }

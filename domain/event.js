@@ -82,6 +82,7 @@ function materialize(event$={}) {
 	event_.set('startTs', startTs);
 	event_.set('duration', event$.duration);
 	event_.set('endTs', event$.endTs);
+	event_.set('title', event$.title);
 
 	/**
 	 * WIP: legacy Timeline events; not sure what to do with these

@@ -41,6 +41,7 @@ exports.effect = async function(event) {
 	assert(target_, 'target_ session is required');
 
 	target_.set('startTs', startTs);
+	target_.set('updatedTs', Date.now());
 
 	if (params.duration) var duration = params.duration;
 	else {
