@@ -97,6 +97,8 @@ module.exports = function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIO
 	function shouldSchedule(startTs) {
 		if (!recurringDays) return true;
 
+		if (startTs < calendarStart) return false;
+
 		const currentDay = DAYS_OF_WEEK[getDay(startTs)];
 		return recurringDays.find(d => d === currentDay);
 	}
