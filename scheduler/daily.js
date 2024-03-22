@@ -51,6 +51,11 @@ const DEFAULT_OPTIONS = {
  *		- not sure the state of modeling projection
  *	- factory function
  *		- used to generate events
+ *	- reverse: generate events in reverse order
+ * 	- after: start event generation after instance
+ * 		- only makes sense if reverse is false
+ * 	- before: start event generation before instance
+ * 		- only makes sense if reverse is true
  *
  * WIP: time zone support
  * 	- this currently operates in the "local" time zone
