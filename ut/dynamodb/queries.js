@@ -17,19 +17,16 @@ exports['scheduled.resource'] = function(items, { resourceId, startTs, endTs }) 
 }
 
 exports['scheduled.recurring'] = function(items, { resourceId, startTs, endTs }) {
-	assert(_.isString(resourceId), `resourceId is required`);
-	assert(_.isNumber(startTs), `named query "scheduled.recurring" required startTs parameter`);
+	assert(resourceId, `query (name=scheduled.recurring) missing required parameter (name=resourceId)`);
+	assert(startTs, `query (name=scheduled.recurring) missing required parameter (name=startTs)`);
+	assert(endTs, `query (name=scheduled.recurring) missing required parameter (name=endTs)`);
 
-	return [];
-	
-	/*
-	return items.filter(i => {
-		if (i.resourceId !== resourceId) return;
-
-		if (!i.startTs || i.startTs < startTs || i.startTs > endTs) return;
-
-		return true;
-	})
-	*/
+	return items.filter(s$ => {
+		return s$.recurringEndDate
+				&& s$.status !== 'CANCELED'
+				&& s$.resourceId === resourceId
+				// && s$.startTs >= startTs
+				// && s$.endTs <= endTs
+	});
 }
 
