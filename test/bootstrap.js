@@ -4,12 +4,23 @@ const runtime = require('gell-runtime/mocha');
 
 const Store = require('gell-aws-dynamodb/mock/store');
 
+const queryWrapper = require('../gell-aws-dynamodb/query-wrapper');
+
+const queries = require('../queries');
+
 exports.mochaGlobalSetup = z => {}
 exports.mochaGlobalTeardown = z => {}
 
 function setupContext(...args) {
-	// const store = new TempStore('parentId', 'id');
 	const store = new Store('parentId', 'id');
+	Object.assign(store.namedQueries,
+		queryWrapper.ut(queries),
+	);
+	Object.assign(store.writeOptions.namedOperations,
+		// sessionOperations,
+		// transportationOperations
+	);
+
 	this.store = store;
 
 	this.deps = this.deps.branch({
