@@ -1,6 +1,8 @@
 const assert = require('assert');
 const { v4: uuid } = require('uuid');
 
+const { alias } = require('gell-domain/binding/attributes');
+
 const Timeline = require('./timeline');
 
 const scheduleAttributes = {
@@ -9,7 +11,7 @@ const scheduleAttributes = {
 	},
 	endTs: {
 		type: 'timestamp',
-	},
+	}
 }
 
 /**
@@ -28,7 +30,21 @@ const model = {
 			type: 'timestamp',
 			default: z => Date.now()
 		},
-		...scheduleAttributes
+		...scheduleAttributes,
+
+		/**
+		 * WIP: full calendar attributes
+		 * 	- overrides Timeline attributes which are deprecated
+		 * 	- may implement as projection later
+		 */
+		start: {
+			actor: 'calendar',
+			derive: alias('startTs')
+		},
+		end: {
+			actor: 'calendar',
+			derive: alias('endTs')
+		},
 	}
 }
 
