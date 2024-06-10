@@ -28,7 +28,7 @@ describe('scheduled snapshot', function() {
 
     describe('effect', function() {
         beforeEach(function() {
-            event = this.event();
+            event = this.event({});
         })
     
         describe('timestamp range', function() {
