@@ -1,32 +1,61 @@
 const assert = require('assert');
+const _ = require('lodash');
+
 const validate = require('gell-session/validate');
 
 /**
- * Snapshot all events for a given resource bounded by a start and end timestamp
+ * Returns scheduled events
  * 
- * WIP: depends on "scheduled.resource" named query being defined
- * 	- parameterize with context to allow for other named query
- * 
- * WIP: how to handle events with no endTs?
+ * NOTE
+ *  - requires "store" dependency (gell-aws-dynamodb store)
  * 
  * @param {*} event 
  * @returns 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
+    validate.basic(event);
 
-	const { deps, params={} } = event;
+    const { params={}, context={}, deps } = event;
 
-	const { resourceId, startTs, endTs } = params;
-	assert(resourceId, `resourceId is required`);
-	assert(startTs, `startTs is required`);
-	assert(endTs, `endTs is required`);
+    const { ts, endTs, type } = params;
+    assert(ts, 'ts argument is required');
+    assert(_.isString(type), 'type argument is required');
 
-	const { logger, sessionStore } = deps.resolve('logger', 'sessionStore');
+    const { logger, store } = deps.resolve('logger', 'store');
 
-	logger.info(`fetching recurring scheduled sessions`);
+    logger.info('executing effect (name="scheduled")');
 
-	const queryName = 'scheduled.resource';  // WIP: parameterize
+	const events$ = await store.drain('scheduled.timerange', { startTs: ts, endTs, type });
 
-	return sessionStore.drain(queryName, { resourceId, startTs, endTs });
+    return events$;
+}
+
+/**
+ * Returns scheduled sessions by type
+ * 
+ * WIP: will likely rename this
+ * 
+ * WIP: allow for flexible parameters
+ *  - named calendar
+ *      - i.e. DAY, WEEK, SEASON, etc
+ *      - optional inclusive timestamp
+ *      - optional time period spec
+ *          - i.e 2024-12 for MONTH of December, 2024
+ *  - timestamp range
+ *  - date (string) range
+ *      - maybe this is a named calendar defaulted to DAY
+ *  - timeZone
+ *      - would be required when calendar arguments supplied
+ * 
+ * @param {*} event 
+ */
+exports.api = async function(event) {
+    validate.basic(event);
+
+    const { context={}, deps } = event;
+
+    const { logger } = deps.resolve('logger');
+
+    logger.info('executing api (name="scheduled"');
+    
 }
