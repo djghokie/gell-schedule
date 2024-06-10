@@ -25,7 +25,6 @@ module.exports = function* scheduler(triggersF, deps, options={}) {
 	assert(deps.find('logger', true), 'must define logger dependency');
 	assert(deps.find('$dispatcher', true), 'must define $dispatcher dependency');
 
-	// get logger here until resolve is not async
 	const logger = deps.resolveSingle('logger');
 
 	const mergedOptions = _.defaults(options, DEFAULT_OPTIONS);
@@ -57,6 +56,13 @@ module.exports = function* scheduler(triggersF, deps, options={}) {
 		let job = jobs[id];
 
 		if (job) {
+			/**
+			 * NOTE: if rescheduling job, changes to event will not be recognized
+			 * 	- may want to cancel then re-schedule
+			 */
+
+			logger.info(`rescheduling trigger (id=${id}) for (ts=${triggerTs})`);
+
 			job.reschedule(triggerTs);
 
 			return;
@@ -68,10 +74,10 @@ module.exports = function* scheduler(triggersF, deps, options={}) {
 	 	 * WIP: how does this translate to standard event structure
 	 	 * 	- source?
 		 */
-		job = schedule.scheduleJob(triggerTs, async z => {
+		job = schedule.scheduleJob(triggerTs, z => {
 			logger.info(`dispatching event from trigger (id=${id})`);
 
-			const { $dispatcher } = await deps.resolve('$dispatcher');
+			const { $dispatcher } = deps.resolve('$dispatcher');
 
 			const dispatchEvent = {
 				source: trigger,
@@ -154,7 +160,7 @@ module.exports = function* scheduler(triggersF, deps, options={}) {
 	
 			logger.info(`synchronizing persisted triggers (start=${startFormatted}, end=${endFormatted})`);
 	
-			const $events = triggersF(endTs, startTs);
+			const $events = triggersF(endTs, defaultedStartTs);
 	
 			// await to force exception instead of rejection
 			return await drain($events, delegatingSink(doSchedule));
@@ -164,15 +170,24 @@ module.exports = function* scheduler(triggersF, deps, options={}) {
 		}
 	}
 
-	if (_.isFunction(triggersF)) synchronize();
+	if (_.isFunction(triggersF)) {
+		synchronize();
 
-	/**
-	 * WIP: ideally there would be some sort of overlap here
-	 * 	- like "events from a minute ago"
-	 */
-	schedule.scheduleJob(mergedOptions.syncSchedule, z => {
-		return synchronize(Date.now())
-	})
+		/**
+		 * WIP: periodic synchronization can likely cause race conditions
+		 * 	- synchronization happens on a schedule
+		 * 	- schedule can line up with previously scheduled trigger times
+		 * 	- trigger with same id can get re-scheduled before the previously scheduled one completes
+		 * 	- possible solutions
+		 * 		- only synchronize future triggers (not ones that could be executing now)
+		 * 		- remove this feature
+		 * 			- is it really needed?
+		 * 			- i think its just a fail safe mechanism if ingress were to fail
+		 */
+		schedule.scheduleJob(mergedOptions.syncSchedule, z => {
+			return synchronize(Date.now())
+		})
+	}
 
 	try {
 		let args = yield s;

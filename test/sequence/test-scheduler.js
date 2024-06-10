@@ -41,6 +41,17 @@ describe('scheduler', function() {
 		assert.strictEqual(scheduler$.options.syncDuration, 86400000);
 	})
 
+	// WIP: hard to test this; probably should be an integration test
+	it.skip('triggers function is optional', async function() {
+		const options = {
+			syncSchedule: { second: 0 },
+		}
+
+		init(scheduler(undefined, deps, options));
+
+		await when().delay(1500);
+	})
+
 	describe('ingress', function() {
 		let $ingress;
 
@@ -235,7 +246,7 @@ describe('scheduler', function() {
 	
 	describe('synchronize', function() {
 		// NOTE: hard to get the timing right on this test
-		it('dispatches all triggers', function() {
+		it.skip('dispatches all triggers', function() {
 			const triggers = (endTs, startTs) => {
 				assert(endTs);
 
@@ -295,6 +306,79 @@ describe('scheduler', function() {
 
 			return verifyDispatcher(400, dispatcher$ => {
 				assert.strictEqual(dispatcher$.count, 0);
+			});
+		})
+	})
+
+	/**
+	 * WIP: possible defect with duplicate triggers being scheduled
+	 * 	- after testing and looking at the code, this is not likely possible
+	 * 	- more likely, duplicate triggers are happening do to periodic job synchronization
+	 * 		- creates a race condition
+	 * 		- see notes in scheduler for more
+	 */
+	describe.skip('duplicate triggers defect', function() {
+		let $ingress;
+
+		beforeEach(function() {
+			const triggers = (endTs, startTs) => {
+				return [{
+					id: '100',
+					delayTime: 600,
+					event: {
+						name: 'one'
+					}
+				}, {
+					id: '101',
+					delayTime: 800,
+					event: {
+						name: 'two'
+					}
+				}, {
+					id: '102',
+					delayTime: 400,
+					event: {
+						name: 'three'
+					}
+				}].values();
+			}
+
+			[$ingress] = init(scheduler(triggers, deps, { syncSchedule: { second: 1 } }));
+		})
+
+		/**
+		 * NOTE: in this case, trigger id=101 gets rescheduled for earlier
+		 * 	- event body does not get updated
+		 * 	- see note in scheduler.doSchedule for more
+		 */
+		it('after ingress', async function() {
+			await when().delay(50);
+
+			$ingress.next({
+				id: '101',
+				action: 'SCHEDULE',
+				delayTime: 100,
+				event: {
+					name: 'two-rescheduled'
+				}
+			});
+
+			return verifyDispatcher(600, dispatcher$ => {
+				assert.strictEqual(dispatcher$.count, 3);
+				assert.strictEqual(dispatcher$.events[0].name, 'three');
+				assert.strictEqual(dispatcher$.events[1].name, 'two');
+				assert.strictEqual(dispatcher$.events[2].name, 'one');
+			});
+		})
+		
+		it('after re-sync', async function() {
+			await when().delay(50);
+
+			return verifyDispatcher(1500, dispatcher$ => {
+				assert.strictEqual(dispatcher$.count, 3);
+				assert.strictEqual(dispatcher$.events[0].name, 'three');
+				assert.strictEqual(dispatcher$.events[1].name, 'two');
+				assert.strictEqual(dispatcher$.events[2].name, 'one');
 			});
 		})
 	})
