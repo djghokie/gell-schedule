@@ -45,6 +45,12 @@ const model = {
 			actor: 'calendar',
 			derive: alias('endTs')
 		},
+
+		actions: {
+			type: 'set',
+			description: 'available actions',
+			notes: 'move to gell-session'
+		}
 	}
 }
 
