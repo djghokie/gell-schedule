@@ -25,7 +25,7 @@ exports.effect = async function(event) {
 
     logger.info('executing effect (name="scheduled")');
 
-	const events$ = await store.drain('scheduled.timerange', { startTs: ts, endTs, type });
+	const events$ = await store.drain('scheduled.type.timerange', { startTs: ts, endTs, type });
 
     return events$;
 }
