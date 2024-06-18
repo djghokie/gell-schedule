@@ -17,15 +17,18 @@ exports.effect = async function(event) {
 
     const { params={}, context={}, deps } = event;
 
-    const { ts, endTs, type } = params;
-    assert(ts, 'ts argument is required');
+    const { type, ts, endTs } = params;
     assert(_.isString(type), 'type argument is required');
 
     const { logger, store } = deps.resolve('logger', 'store');
 
-    logger.info('executing effect (name="scheduled")');
+    logger.info('executing effect (name="session.scheduled")');
 
-	const events$ = await store.drain('scheduled.type.timerange', { startTs: ts, endTs, type });
+    if (ts) {
+        var events$ = await store.drain('scheduled.type.timerange', { startTs: ts, endTs, type });
+    } else {
+        var events$ = await store.drain('scheduled.type.future', { startTs: ts, endTs, type });
+    }
 
     return events$;
 }
