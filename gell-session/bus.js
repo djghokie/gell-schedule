@@ -96,8 +96,6 @@ function validateArguments(values, metadata={}, route) {
     })
 }
 
-function validateTrigger() {}
-
 /**
  * Trigger execution of an event
  * 
@@ -124,15 +122,27 @@ function validateTrigger() {}
  * WIP: consolidate with dispatcher implementations
  *  - there is a a dispatcher with middleware concept already
  * 
+ * WIP: what should be yielded here?
+ *  - currently just the result of the event
+ *  - could be [result, event]
+ *      - where "event" is the event State
+ *      - i think this would probably make some logic clinky
+ *          - event State is not often needed
+ * 
+ * WIP: how to handle event State
+ *  - could follow emitter pattern
+ *      - node events are async tho which causes problem in Next environments
+ *  - could follow custom emitter pattern
+ *      - really this is just using the $bus to dispatch event effects
+ *  - provide callback argument to next
+ *  - middleware
+ * 
  * WIP: provide future support
  *  - route string only
  *      - as opposed to trigger object
  *  - overriding dependencies
  *  - options
  *      - short circuit/validation stack
- *  - yield
- *      - event result
- *      - event session
  *  - trigger specific middlware
  *      - always do X for action triggers
  *  - argument to type wrangling
@@ -168,7 +178,6 @@ module.exports = function*($resolver, deps) {
         if (md) {
             const { triggers={} } = md;
             const trigger = triggers[triggerName];
-
             if (trigger) {
                 validateAttributes(context, trigger.context, route);
                 validateArguments(params, trigger.params, route);
