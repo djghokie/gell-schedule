@@ -26,6 +26,8 @@ const DEFAULT_OPTIONS = {
 }
 
 /**
+ * Generates recurring events on a daily basis
+ * 
  * DESIGN DECISIONS
  * 	- should calendar be an image or state
  * 	- should this yield image or State
