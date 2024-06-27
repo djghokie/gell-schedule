@@ -12,6 +12,9 @@ const {
 
 	startOfMonth,
 	endOfMonth,
+
+	startOfYear,
+	endOfYear
 } = require('date-fns');
 
 const model = {
@@ -81,6 +84,21 @@ function month(date=Date.now(), timeZone) {
 	});
 }
 
+function year(date=Date.now(), timeZone) {
+	const basis = new Date(date);
+
+	if (timeZone) throw new Error('NYI');
+
+	// const startTs = parse(dayString);
+	const startTs = startOfYear(basis).getTime();
+	const endTs = endOfYear(startTs).getTime();
+
+	return materialize({
+		startTs,
+		endTs,
+	});
+}
+
 module.exports = {
 	model,
 	materialize,
@@ -89,5 +107,6 @@ module.exports = {
 
 	day,
 	week,
-	month
+	month,
+	year
 }
