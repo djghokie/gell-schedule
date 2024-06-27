@@ -27,6 +27,8 @@ class ErrorState extends State {
 const MESSAGE_MISSING_TRIGGER = 'route (name="%s") does not define trigger function (name="%s")';
 const MESSAGE_REQUIRED_PARAMETER = 'call to event trigger (route="%s") does not provide required argument (name="%s")';
 const MESSAGE_REQUIRED_ATTRIBUTE = 'call to event trigger (route="%s") does not provide required context attribute (name="%s")';
+const MESSAGE_EXISTING_TRANSACTION = 'call to event trigger (route="%s") provides existing transaction';
+const MESSAGE_MISSING_TRANSACTION = 'call to event trigger (route="%s") does not provide transaction';
 
 function createError(name, route, metadata) {
     const e = new ErrorState();
@@ -173,14 +175,47 @@ module.exports = function*($resolver, deps) {
             e.throw();
         }
 
-        const { __metadata:md } = eventModule;
+        let transactionMode = 'NONE';
 
+        const { __metadata:md } = eventModule;
         if (md) {
             const { triggers={} } = md;
             const trigger = triggers[triggerName];
             if (trigger) {
                 validateAttributes(context, trigger.context, route);
                 validateArguments(params, trigger.params, route);
+
+                transactionMode = trigger.transaction || 'NONE';
+
+                if (transactionMode === 'NEW') {
+                    if (context.$txn) {
+                        const e = createError('InvalidTransactionState', route);
+                        e.set('eventName', eventName);
+                        e.set('trigger', triggerName);
+                        e.set('message', format(MESSAGE_EXISTING_TRANSACTION, 'eventName'));
+            
+                        e.throw();
+                    }
+
+                    const store = deps.resolveSingle('store');
+                    var $txn = store.write();
+                    context.$txn = $txn;
+                } else if (transactionMode === 'REQUIRED') {
+                    if (!context.$txn) {
+                        const e = createError('InvalidTransactionState', route);
+                        e.set('eventName', eventName);
+                        e.set('trigger', triggerName);
+                        e.set('message', format(MESSAGE_MISSING_TRANSACTION, 'route'));
+            
+                        e.throw();
+                    }
+                } else if (transactionMode === 'JOIN') {
+                    if (!context.$txn) {
+                        const store = deps.resolveSingle('store');
+                        var $txn = store.write();
+                        context.$txn = $txn;
+                    }
+                }
             }
         }
 
@@ -193,7 +228,11 @@ module.exports = function*($resolver, deps) {
         };
 
         if (invoke) {
-            return await triggerF(event);
+            const result = await triggerF(event);
+
+            if ($txn) await context.$txn.return().value;
+
+            return result;
         } else {
             return event;
         }

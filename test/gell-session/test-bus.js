@@ -206,4 +206,130 @@ describe('event bus', function() {
             }
         })
     })
+
+    describe('transaction management', function() {
+        let transactional;
+
+        beforeEach(function() {
+            transactional = {
+                __metadata: {
+                    triggers: {
+                        effect: {
+                            transaction: 'NEW'
+                        }
+                    }
+                },
+
+                effect: event => {
+                    const { $txn } = event.context || {};
+
+                    $txn.next({ operation: 'put', item: { id: '222', parentId: '444', message: 'gello!' } });
+                }
+            };
+
+            events.transactional = transactional;
+        })
+
+        describe('mode NEW', function() {
+            beforeEach(function() {
+            })
+        
+            it('commits transaction', async function() {
+                await $bus.next({ route: 'transactional#effect' }).value;
+
+                const [item$] = this.store.select({ message: 'gello!' });
+
+                assert(item$);
+            })
+
+            it('fails if $txn provided', async function() {
+                const e = {
+                    route: 'transactional#effect',
+                    context: {
+                        $txn: this.store.write()
+                    }
+                };
+
+                return assert.rejects(z => $bus.next(e).value);
+            })
+        })
+
+        describe('mode REQUIRED', function() {
+            beforeEach(function() {
+                transactional.__metadata.triggers.effect.transaction = 'REQUIRED';
+            })
+        
+            it('fails if no $txn provided', async function() {
+                const e = {
+                    route: 'transactional#effect',
+                };
+
+                return assert.rejects(z => $bus.next(e).value);
+            })
+
+            it('writes to the transaction', async function() {
+                const $txn = this.store.write();
+                const e = {
+                    route: 'transactional#effect',
+                    context: {
+                        $txn
+                    }
+                };
+
+                await $bus.next(e).value;
+                await $txn.return().value;
+
+                const [item$] = this.store.select({ message: 'gello!' });
+
+                assert(item$);
+            })
+        })
+
+        describe('mode JOIN', function() {
+            beforeEach(function() {
+                transactional.__metadata.triggers.effect.transaction = 'JOIN';
+            })
+        
+            it('commits new if no $txn provided', async function() {
+                const e = {
+                    route: 'transactional#effect',
+                };
+
+                await $bus.next(e).value;
+
+                const [item$] = this.store.select({ message: 'gello!' });
+                assert(item$);
+            })
+
+            it('does not commit if $txn provided', async function() {
+                const e = {
+                    route: 'transactional#effect',
+                    context: {
+                        $txn: this.store.write()
+                    }
+                };
+
+                await $bus.next(e).value;
+
+                const [item$] = this.store.select({ message: 'gello!' });
+                assert(!item$);
+            })
+
+            it('writes to the transaction if $txn provided', async function() {
+                const $txn = this.store.write();
+                const e = {
+                    route: 'transactional#effect',
+                    context: {
+                        $txn
+                    }
+                };
+
+                await $bus.next(e).value;
+                await $txn.return().value;
+
+                const [item$] = this.store.select({ message: 'gello!' });
+                assert(item$);
+            })
+        })
+    })
 })
