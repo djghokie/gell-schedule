@@ -17,6 +17,7 @@
     "date-fns": "^2.30.0",
     "date-fns-tz": "^2.0.0",
     "gell": "^1.18.0",
+    "gell-calendar": "^0.0.1",
     "gell-domain": "^0.2.0",
     "gell-session": "^1.6.0",
     "lodash": "^4.17.21",

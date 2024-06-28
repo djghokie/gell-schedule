@@ -3,10 +3,6 @@ const assert = require('assert');
 const {
 	set,
 	add,
-
-	startOfWeek,
-
-	intervalToDuration
 } = require('date-fns');
 
 const calendar = require('../domain/calendar');
@@ -14,37 +10,6 @@ const event = require('../domain/event');
 const { endTs: endAttribute } = require('../domain/attributes');
 
 const DEFAULT_OPTIONS = {
-}
-
-const RECUR_DEFS = {
-	WEEK: {
-		timeAttributes: basis => intervalToDuration({ start: startOfWeek(basis), end: basis }),
-
-		/**
-		 * WIP: this should yield calendar_
-		 * 
-		 * WIP: this does not yet set the correct start and 
-		 * 
-		 * @param {*} startTs 
-		 * @param {*} endTs 
-		 */
-		$forward: function*(startTs=Date.now(), endTs) {
-			assert(startTs);
-
-			let currentStart = startOfWeek(startTs).getTime();
-		
-			do {
-				const calendar$ = {
-					startTs: currentStart,
-					endTs: add(currentStart, { weeks: 1 }).getTime()
-				};
-		
-				yield calendar$;
-		
-				currentStart = add(currentStart, { weeks: 1 }).getTime();
-			} while (!endTs || currentStart < endTs);
-		},
-	}
 }
 
 /**
@@ -58,12 +23,15 @@ const RECUR_DEFS = {
  * 		- this was the EI use case
  * 		- really, EI should have used a "weekly" scheduler
  * 		- repeat for X days within each week
+ * 	- timePeriod_ is needed but specified by the schedule as well
+ * 		- timePeriod_ may be a lookup in the future
  * 
  * NOTES:
  * 	- schedule_ provides the timePeriod and basis
  * 		- "timePeriod" defines how often the event repeats
  * 		- "basis" provides the time related attributes within the time period (minnutes, seconds, etc)
  * 	- calendar_ specifies the time range that the event will be scheduled in
+ * 	- timePeriod_ specifies the interval within calendar_ that the event will be scheduled
  * 
  * WIP: basis has overloaded meaning and may be changed
  * 	- provides start of the repeating event
@@ -76,19 +44,19 @@ const RECUR_DEFS = {
  * 
  * @param {*} schedule_ 
  * @param {*} calendar_ 
+ * @param {*} timePeriod_ 
  * @param {*} options 
  */
-module.exports = function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIONS) {
+module.exports = function* scheduler(schedule_, calendar_, timePeriod_, options=DEFAULT_OPTIONS) {
 	assert(schedule_);
 	calendar.isCalendar(calendar_);
+	assert(timePeriod_);
 
 	// WIP: this is really just trying to get the schedule attributes
 	const { basis, duration, recurringDays, recurringEndDate, timePeriod='DAY' } = schedule_.snapshot();
 	assert(basis);
 
-	const timePeriodDef = RECUR_DEFS[timePeriod];
-	assert(timePeriodDef, `time period (name=${timePeriod}) not defined`);
-	const modDuration = timePeriodDef.timeAttributes(basis);
+	const modDuration = timePeriod_.modDuration(basis);
 
 	const { startTs: calendarStart, endTs: calendarEnd } = calendar_.snapshot();
 
@@ -116,7 +84,7 @@ module.exports = function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIO
 	// WIP: i dont think this check should be here
 	const scheduleStart = calendarStart < basis ? basis : calendarStart;
 
-	const $forward = timePeriodDef.$forward(scheduleStart);
+	const $forward = timePeriod_.forward(scheduleStart);
 
 	/**
 	 * WIP: this is still kinda clunky
