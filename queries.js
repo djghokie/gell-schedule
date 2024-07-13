@@ -1,3 +1,5 @@
+const TABLE = 'dynamodb.table.session';
+
 exports['scheduled.type.timerange'] = {
     name: 'scheduled.type.timerange',
     description: 'query for scheduled sessions by timestamp range',
@@ -29,7 +31,7 @@ exports['scheduled.type.timerange'] = {
     },
     query: ({ type, startTs, endTs }) => {
         return {
-            table: 'dynamodb.table.session',
+            table: TABLE,
             hash: type,
             options: {
                 index: 'schedule_type',
@@ -69,7 +71,7 @@ exports['scheduled.type.future'] = {
         const now = Date.now();
 
         return {
-            table: 'dynamodb.table.session',
+            table: TABLE,
             hash: type,
             options: {
                 index: 'schedule_type',

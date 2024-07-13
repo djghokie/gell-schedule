@@ -4,7 +4,7 @@ const _ = require('lodash');
 const validate = require('gell-session/validate');
 
 /**
- * Returns scheduled events
+ * Returns scheduled events by type
  * 
  * NOTE
  *  - requires "store" dependency (gell-aws-dynamodb store)
@@ -61,4 +61,5 @@ exports.api = async function(event) {
 
     logger.info('executing api (name="scheduled"');
     
+    throw new Error('NYI');
 }
