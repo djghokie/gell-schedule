@@ -60,7 +60,11 @@ exports.effect = async function(event) {
 
 	const derivedEnd = target_.snapshotAttribute('endTs');
 
-	if ($txn) $txn.next({ name: updateOperation, key: target_, startTs, endTs: derivedEnd });
+	// WIP: see write comments; must derive key here until implemented in transaction
+	if ($txn) {
+		const key = target_.snapshotPartial(['type', 'id']);
+		$txn.next({ name: updateOperation, key, startTs, endTs: derivedEnd });
+	}
 
 	return target_;
 }
