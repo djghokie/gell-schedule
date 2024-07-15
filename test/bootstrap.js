@@ -12,7 +12,7 @@ exports.mochaGlobalSetup = z => {}
 exports.mochaGlobalTeardown = z => {}
 
 function setupContext(...args) {
-	const store = new Store('parentId', 'id');
+	const store = new Store('type', 'id');
 	Object.assign(store.namedQueries,
 		queryWrapper.ut(queries),
 	);

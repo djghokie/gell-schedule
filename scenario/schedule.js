@@ -21,6 +21,7 @@ module.exports = async function* scheduleScenario(planner, parentId, deps) {
 	const { store } = deps.resolve('store');
 
 	const plan_ = plan.materialize({
+		type: 'PLAN',
 		parentId,
 		initiatorId: planner.id
 	});

@@ -26,7 +26,7 @@ exports['scheduled.type.timerange'] = {
             if (s$.startTs < startTs) return false;
             if (s$.startTs > endTs) return false;
     
-           return true;
+           return s$.status !== 'CANCELED';
         });
     },
     query: ({ type, startTs, endTs }) => {
@@ -39,7 +39,10 @@ exports['scheduled.type.timerange'] = {
                 filters: [{
                     attr: 'recurringEndDate',
                     exists: false,
-                }]
+                }, {
+                    attr: 'status',
+                    ne: 'CANCELED'
+                }],
             }
         }
     }
@@ -64,6 +67,8 @@ exports['scheduled.type.future'] = {
             if (s$.type !== type) return false;
             if (s$.startTs === undefined) return false;
 
+            if (s$.status === 'CANCELED') return false;
+
             return s$.startTs > now;
         });
     },
@@ -76,6 +81,10 @@ exports['scheduled.type.future'] = {
             options: {
                 index: 'schedule_type',
                 gt: now,
+                filters: [{
+                    attr: 'status',
+                    ne: 'CANCELED'
+                }],
                 limit: 10
             }
         }
@@ -117,6 +126,7 @@ exports['scheduled.resource.timerange'] = {
             if (s$.startTs < startTs) return false;
             if (s$.startTs > endTs) return false;
     
+            if (s$.status === 'CANCELED') return false;
            return true;
         });
     },

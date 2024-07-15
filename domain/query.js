@@ -9,6 +9,13 @@ const { ScheduleDate, fromString } = require('./date');
 
 const set = require('date-fns/set');
 
+/**
+ * WIP: this should use gell-calendar timestamp definitions
+ * 
+ * @param {*} ts 
+ * @param {*} normalizeIncrement 
+ * @returns 
+ */
 function fromTimestamp(ts, normalizeIncrement=5) {
 	let param = ts || Date.now();
 

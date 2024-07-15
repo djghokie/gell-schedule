@@ -4,7 +4,7 @@ const drain = require('gell/stream/drain');
 const { array: arraySink } = require('gell/stream/sink');
 const validate = require('gell-session/validate');
 const session = require('gell-session/domain/session');
-const calendar = require('gell-schedule/domain/calendar');
+const calendar = require('gell-calendar/domain/calendar');
 const schedule = require('gell-schedule/recurring/domain/schedule');
 const scheduler = require('gell-schedule/scheduler/daily');
 

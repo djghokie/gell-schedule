@@ -1,32 +1,13 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const javascript = require('gell-domain/binding/javascript');
+const standard = require('gell-calendar/standard');
+const timePeriod = require('gell-calendar/domain/timeperiod');
 
-const {
-	startOfDay,
-	endOfDay,
-
-	startOfWeek,
-	endOfWeek,
-
-	startOfMonth,
-	endOfMonth,
-
-	startOfYear,
-	endOfYear
-} = require('date-fns');
-
-const model = {
-	attributes: {
-		startTs: 'timestamp',
-		endTs: 'timestamp'
-	}
-}
-
-function materialize(calendar$) {
-	return javascript.materialize(calendar$, model);
-}
+const DAY = timePeriod.materialize(standard.day);
+const WEEK = timePeriod.materialize(standard.week);
+const MONTH = timePeriod.materialize(standard.month);
+const YEAR = timePeriod.materialize(standard.year);
 
 function isCalendar(calendar_) {
 	assert(calendar_ && calendar_.snapshotPartial, `calendar argument must be a State`);
@@ -39,70 +20,43 @@ function isCalendar(calendar_) {
 	assert(endTs > startTs, 'calendar startTs must be before endTs');
 }
 
+/**
+ * @returns @deprecated - use application defined time periods
+ */
 function day(date=Date.now(), timeZone) {
-	const basis = new Date(date);
-
 	if (timeZone) throw new Error('NYI');
 
-	// const startTs = parse(dayString);
-	const startTs = startOfDay(basis).getTime();
-	const endTs = endOfDay(startTs).getTime();
-
-	return materialize({
-		startTs,
-		endTs,
-	});
+	return DAY.instance(date);
 }
 
+/**
+ * @returns @deprecated - use application defined time periods
+ */
 function week(date, timeZone) {
-	const basis = new Date(date);
-
 	if (timeZone) throw new Error('NYI');
 
-	// const startTs = parse(dayString);
-	const startTs = startOfWeek(basis).getTime();
-	const endTs = endOfWeek(startTs).getTime();
-
-	return materialize({
-		startTs,
-		endTs,
-	});
+	return WEEK.instance(date);
 }
 
+/**
+ * @returns @deprecated - use application defined time periods
+ */
 function month(date=Date.now(), timeZone) {
-	const basis = new Date(date);
-
 	if (timeZone) throw new Error('NYI');
 
-	// const startTs = parse(dayString);
-	const startTs = startOfMonth(basis).getTime();
-	const endTs = endOfMonth(startTs).getTime();
-
-	return materialize({
-		startTs,
-		endTs,
-	});
+	return MONTH.instance(date);
 }
 
+/**
+ * @returns @deprecated - use application defined time periods
+ */
 function year(date=Date.now(), timeZone) {
-	const basis = new Date(date);
-
 	if (timeZone) throw new Error('NYI');
 
-	// const startTs = parse(dayString);
-	const startTs = startOfYear(basis).getTime();
-	const endTs = endOfYear(startTs).getTime();
-
-	return materialize({
-		startTs,
-		endTs,
-	});
+	return YEAR.instance(date);
 }
 
 module.exports = {
-	model,
-	materialize,
-
 	isCalendar,
 
 	day,
