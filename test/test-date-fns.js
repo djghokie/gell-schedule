@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const { parse } = require('date-fns');
+const { set, parse } = require('date-fns');
 const { zonedTimeToUtc } = require('date-fns-tz');
 
 describe('date fns', function() {
@@ -29,4 +29,13 @@ describe('date fns', function() {
 		// assert.strictEqual(d.getTime(), d2.getTime());
 	})
 	*/
+
+	it.skip('foo', function() {
+		const now = Date.now();
+		const nineToday = set(now, { hours: 9, minutes: 0, seconds: 0, milliseconds: 0 });
+
+		const nineNY = zonedTimeToUtc(nineToday, 'America/New_York');
+
+		console.debug('#####', nineNY.toLocaleString());
+	})
 })

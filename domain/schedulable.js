@@ -15,6 +15,7 @@ const model = {
             type: 'string',
             default: TYPE
         },
+        timeZone: 'string',
         startTs: {
             type: 'timestamp',
         },
