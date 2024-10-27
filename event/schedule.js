@@ -27,6 +27,8 @@ const { add } = require('date-fns');
  * 		- as attribute on target
  * 		- as stream passed through context
  * 
+ * WIP: currently session.schedule named update requires endTs
+ * 
  * @param {*} event 
  */
 exports.effect = async function(event) {

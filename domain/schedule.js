@@ -330,7 +330,7 @@ function materialize(schedule$={}, klass=Schedule) {
 	schedule_.set('start', schedule$.start);
 	schedule_.set('end', schedule$.end);
 	schedule_.set('createdTs', schedule$.createdTs);
-	schedule_.set('udpatedTs', schedule$.updatedTs);
+	schedule_.set('updatedTs', schedule$.updatedTs);
 
 	return schedule_;
 }
