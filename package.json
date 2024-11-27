@@ -1,6 +1,6 @@
 {
   "name": "gell-schedule",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "gell baced approach to time based scheduling",
   "main": "index.js",
   "scripts": {
@@ -18,13 +18,13 @@
     "date-fns-tz": "^2.0.0",
     "gell": "^1.18.0",
     "gell-calendar": "^0.0.1",
-    "gell-domain": "^0.2.0",
-    "gell-session": "^1.6.0",
+    "gell-domain": "^0.2.1",
+    "gell-session": "^1.9.0",
     "lodash": "^4.17.21",
     "node-schedule": "^2.1.1"
   },
   "devDependencies": {
-    "gell-aws-dynamodb": "^0.22.0",
+    "gell-aws-dynamodb": "^0.24.0",
     "gell-runtime": "^0.5.3"
   }
 }
