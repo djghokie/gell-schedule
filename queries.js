@@ -145,9 +145,9 @@ exports['scheduled.resource.timerange'] = {
                 }]
             }
         }
-    
-        if (endTs) q.between = [startTs, endTs]
-        else q.gt = startTs;
+
+        if (endTs) q.options.between = [startTs, endTs]
+        else q.options.gt = startTs;
 
         return q;
     }
