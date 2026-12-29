@@ -1,6 +1,6 @@
 {
   "name": "gell-schedule",
-  "version": "0.3.2",
+  "version": "1.0.0",
   "description": "gell baced approach to time based scheduling",
   "type": "module",
   "exports": {
