@@ -1,5 +1,4 @@
 import session from 'gell-session/domain/session.js';
-import * as javascript from 'gell-domain/binding/javascript';
 
 const TYPE = "SCHEDULE#EVENT";
 
@@ -8,7 +7,7 @@ const TYPE = "SCHEDULE#EVENT";
  * 
  * WIP: should replace event domain once Timeline refactoring is complete
  */
-const model = {
+export default {
     extends: [session.model],
     attributes: {
         type: {
@@ -23,12 +22,4 @@ const model = {
             type: 'timestamp',
         }
     }
-}
-
-const materialize = session$ => javascript.materialize(session$, model);
-
-export {
-    TYPE,
-	model,
-    materialize
 }
