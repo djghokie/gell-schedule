@@ -76,7 +76,7 @@ describe('timeline', function() {
 				let event = timeline.move(0, Date.UTC(2021, 9, 1, 14, 30));
 
 				i = intervalToDuration(event);
-				assert.strictEqual(i.hours, 0);
+				assert(!i.hours);
 				assert.strictEqual(i.minutes, 40);
 
 				assert.strictEqual(event.start, Date.UTC(2021, 9, 1, 14, 30));
@@ -98,7 +98,7 @@ describe('timeline', function() {
 				let event = timeline.move(0, Date.UTC(2021, 9, 1, 15, 40));
 
 				i = intervalToDuration(event);
-				assert.strictEqual(i.hours, 0);
+				assert(!i.hours);
 				assert.strictEqual(i.minutes, 40);
 
 				assert.strictEqual(event.start, Date.UTC(2021, 9, 1, 15, 40));
@@ -109,7 +109,7 @@ describe('timeline', function() {
 				let event = timeline.move(0, Date.UTC(2021, 9, 1, 15, 40), false);
 
 				i = intervalToDuration(event);
-				assert.strictEqual(i.hours, 0);
+				assert(!i.hours);
 				assert.strictEqual(i.minutes, 20);
 
 				assert.strictEqual(event.start, Date.UTC(2021, 9, 1, 15, 40));

@@ -2,7 +2,7 @@ const assert = require('assert');
 
 const { State } = require('gell');
 
-const format = require('date-fns/format');
+const { format } = require('date-fns/format');
 
 const { formattedDate } = require('../../domain/timestamp');
 

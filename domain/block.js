@@ -6,9 +6,9 @@ const { State } = require('gell');
 const { ScheduleDate } = require('./date');
 
 const { add } = require('date-fns');
-const zonedTimeToUtc = require('date-fns-tz/zonedTimeToUtc');
-const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
-const format = require('date-fns-tz/format');
+const { fromZonedTime } = require('date-fns-tz/fromZonedTime');
+const { toZonedTime } = require('date-fns-tz/toZonedTime');
+const { format } = require('date-fns-tz/format');
 
 /**
  * WIP
@@ -85,7 +85,7 @@ class TimeBlock extends State {
 		return this.set(name, timeZone => {
 			let ts = this.get(tsAttribute);
 	
-			return timeZone ? utcToZonedTime(ts, timeZone) : new Date(ts);
+			return timeZone ? toZonedTime(ts, timeZone) : new Date(ts);
 		});
 	}
 
@@ -108,7 +108,7 @@ class TimeBlock extends State {
 		return this.set(name, timeZone => {
 			let ts = this.get(tsAttribute);
 	
-			let zoned = timeZone ? utcToZonedTime(ts, timeZone) : new Date(ts);
+			let zoned = timeZone ? toZonedTime(ts, timeZone) : new Date(ts);
 
 			return format(zoned, spec);
 		});
@@ -141,7 +141,7 @@ function fromDate(dateString, timeZone) {
 	assert(_.isString(dateString));
 	assert(_.isString(timeZone));
 
-	let utcStart = zonedTimeToUtc(dateString, timeZone);
+	let utcStart = fromZonedTime(dateString, timeZone);
 	// NOTE: don't use endOfDay here, it is time zone specific
 	let utcEnd = add(utcStart, { days: 1 });
 

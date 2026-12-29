@@ -18,16 +18,16 @@ describe('cancel event', function() {
 			target_: plan_
 		}
 
-		this.store.writeOptions.namedOperations = {
-			'session.cancel': (item, { startTs, endTs }) => {
+		this.store.operations.register({
+			name: 'session.cancel',
+			parameters: {},
+			modify: item => {
 				assert(item);
 
-				const now = Date.now();
-
 				item.status = 'CANCELED';
-				item.updatedTs = now;
+				item.updatedTs = Date.now();
 			}
-		}
+		});
 	})
 
 	describe('effect', function() {

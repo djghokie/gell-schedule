@@ -2,7 +2,6 @@ const assert = require('assert');
 const { v4: uuid } = require('uuid');
 const drain = require('gell/stream/drain');
 const { array: arraySink } = require('gell/stream/sink');
-const validate = require('gell-session/validate');
 const session = require('gell-session/domain/session');
 const calendar = require('gell-calendar/domain/calendar');
 const schedule = require('gell-schedule/recurring/domain/schedule');
@@ -17,8 +16,6 @@ const scheduler = require('gell-schedule/scheduler/daily');
  * @returns 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;

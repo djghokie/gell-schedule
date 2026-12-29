@@ -3,7 +3,7 @@ const _ = require('lodash');
 
 const { State } = require('gell');
 
-const isFuture = require('date-fns/isFuture');
+const { isFuture } = require('date-fns/isFuture');
 
 const DEFAULTS = {
 	startAttribute: 'startTs',

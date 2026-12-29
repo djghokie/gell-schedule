@@ -1,8 +1,6 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const validate = require('gell-session/validate');
-
 const { add } = require('date-fns');
 
 /**
@@ -32,8 +30,6 @@ const { add } = require('date-fns');
  * @param {*} event 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { params={}, context={} } = event;
 	
 	const { startTs, endTs, updateOperation='session.schedule' } = params;

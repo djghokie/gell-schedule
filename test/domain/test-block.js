@@ -3,7 +3,7 @@ const assert = require('assert');
 const { TimeBlock, fromDate } = require('../../domain/block');
 
 const { add, isWithinInterval, format } = require('date-fns');
-const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
+const { toZonedTime } = require('date-fns-tz/toZonedTime');
 
 describe('time block', function() {
 	let block, start, end;
@@ -95,7 +95,7 @@ describe('time block', function() {
 			});
 
 			it('returns start date using time zone', function() {
-				assert.deepStrictEqual(block$.start.startDate, utcToZonedTime(start, timeZone));
+				assert.deepStrictEqual(block$.start.startDate, toZonedTime(start, timeZone));
 			});
 
 			it('formatted end date using time zone', function() {

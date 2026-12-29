@@ -1,7 +1,5 @@
 const assert = require('assert');
 
-const validate = require('gell-session/validate');
-
 const invitation = require('../domain/invitation');
 const schedule = require('../event/schedule');
 
@@ -46,8 +44,6 @@ async function doInvite(context, deps) {
 }
 
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { deps, context={} } = event;
 
 	return doInvite(context, deps);

@@ -1,5 +1,4 @@
 const assert = require('assert');
-const validate = require('gell-session/validate');
 
 /**
  * Snapshot all events for a given resource bounded by a start and end timestamp
@@ -11,8 +10,6 @@ const validate = require('gell-session/validate');
  * @returns 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;

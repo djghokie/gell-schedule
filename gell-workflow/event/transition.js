@@ -1,11 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const validate = require('gell-session/validate');
-
 exports.effect = async function(event) {
-    validate.basic(event);
-
     const { context={}, params={}, deps } = event;
 
     const { workflow_, $txn } = context;

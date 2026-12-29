@@ -1,25 +1,41 @@
 process.env.DYNAMODB_PREFIX = 'local';
 
-const runtime = require('gell-runtime/mocha');
-
+const { default: DependencyContainer } = require('gell-dependency/container');
 const Store = require('gell-aws-dynamodb/mock/store');
-
-const queryWrapper = require('gell-aws-dynamodb/query-wrapper');
+const { compile } = require('gell-domain/type/compiler');
 
 const queries = require('../queries');
 
 exports.mochaGlobalSetup = z => {}
 exports.mochaGlobalTeardown = z => {}
 
+function beforeAll() {
+	const logger = console;
+
+	this.logger = logger;
+
+	this.deps = new DependencyContainer({
+		logger,
+		TYPES: compile()
+	});
+
+	this.event = (params={}) => {
+		return {
+			source: {},
+			params,
+			context: {},
+			deps: this.deps
+		}
+	}
+
+	this.action = params => {
+		return this.event(params);
+	}
+}
+
 function setupContext(...args) {
-	const store = new Store('type', 'id');
-	Object.assign(store.namedQueries,
-		queryWrapper.ut(queries),
-	);
-	Object.assign(store.writeOptions.namedOperations,
-		// sessionOperations,
-		// transportationOperations
-	);
+	const store = new Store('type', 'id', this.deps);
+	store.queries.registerModule(queries);
 
 	this.store = store;
 
@@ -37,7 +53,7 @@ async function setupOrg() {
 }
 
 exports.mochaHooks = {
-	beforeAll: [runtime.beforeAll],
+	beforeAll: [beforeAll],
 
 	beforeEach: [setupContext, setupOrg]
 }

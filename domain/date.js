@@ -8,10 +8,10 @@ const _ = require('lodash');
 
 const { State } = require('gell');
 
-const zonedTimeToUtc = require('date-fns-tz/zonedTimeToUtc');
-const utcToZonedTime = require('date-fns-tz/utcToZonedTime');
-const format = require('date-fns-tz/format');
-const getTimezoneOffset = require('date-fns-tz/getTimezoneOffset');
+const { fromZonedTime } = require('date-fns-tz/fromZonedTime');
+const { toZonedTime } = require('date-fns-tz/toZonedTime');
+const { format } = require('date-fns-tz/format');
+const { getTimezoneOffset } = require('date-fns-tz/getTimezoneOffset');
 
 /**
  * Abstracts a javascript Date for the purposes of scheduling
@@ -46,7 +46,7 @@ class ScheduleDate extends State {
 			let { ts } = this;
 
 			if (timeZone) {
-				let zoned = utcToZonedTime(ts, timeZone);
+				let zoned = toZonedTime(ts, timeZone);
 				return new ScheduleDate(zoned.getTime());
 			}
 
@@ -75,7 +75,7 @@ class ScheduleDate extends State {
 		let getDate = timeZone => {
 			let { ts } = this;
 
-			return timeZone ? utcToZonedTime(ts, timeZone) : new Date(ts);
+			return timeZone ? toZonedTime(ts, timeZone) : new Date(ts);
 		};
 
 		let derived = f ? timeZone => f(getDate(timeZone)) : getDate;
@@ -130,7 +130,7 @@ class ScheduleDate extends State {
 function fromString(formattedDate, timeZone) {
 	assert(_.isString(formattedDate));
 
-	let date = zonedTimeToUtc(formattedDate, timeZone);
+	let date = fromZonedTime(formattedDate, timeZone);
 
 	return new ScheduleDate(date.getTime());
 }

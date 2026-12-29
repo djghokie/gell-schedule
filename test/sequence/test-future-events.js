@@ -2,7 +2,7 @@ const assert = require('assert');
 
 const { State } = require('gell');
 const { init } = require('gell/future');
-const dispatcher = require('gell-session/dispatcher');
+const delegatingSink = require('gell/stream/delegate');
 
 const futureEvents = require('../../sequence/future-events');
 
@@ -22,9 +22,9 @@ describe('scheduled jobs container', function() {
 	let $futureEvents;
 
 	beforeEach(function() {
-		const [$dispatcher] = init(dispatcher({
-			foo: mockTrigger
-		}));
+		const triggers = { foo: mockTrigger };
+		const $dispatcher = delegatingSink(({ name, event }) => triggers[name](event));
+		$dispatcher.next();
 
 		[$futureEvents] = init(futureEvents(schedule, this.deps.branch({ $dispatcher })));
 	})

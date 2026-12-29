@@ -7,7 +7,7 @@ const _ = require('lodash');
 
 const { ScheduleDate, fromString } = require('./date');
 
-const set = require('date-fns/set');
+const { set } = require('date-fns/set');
 
 /**
  * WIP: this should use gell-calendar timestamp definitions

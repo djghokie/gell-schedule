@@ -21,18 +21,21 @@ describe('schedule event', function() {
 			context: {},
 		}
 
-		this.store.writeOptions.namedOperations = {
-			'session.schedule': (item, { startTs, endTs }) => {
+		this.store.operations.register({
+			name: 'session.schedule',
+			parameters: {
+				startTs: 'timestamp',
+				endTs: { type: 'timestamp', optional: true }
+			},
+			modify: (item, { startTs, endTs }) => {
 				assert(item);
 				assert(startTs);
 
-				const now = Date.now();
-
 				item.startTs = startTs;
 				item.endTs = endTs;
-				item.updatedTs = now;
+				item.updatedTs = Date.now();
 			}
-		}
+		});
 	})
 
 	describe('effect', function() {

@@ -1,8 +1,6 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const validate = require('gell-session/validate');
-
 /**
  * Schedule a given session to repeat according to a recurring event schedule
  * 
@@ -18,8 +16,6 @@ const validate = require('gell-session/validate');
  * @returns 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { params={}, context={} } = event;
 
 	const { startTs, days, endDate, updateOperation='session.repeat' } = params;

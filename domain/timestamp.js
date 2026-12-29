@@ -1,5 +1,5 @@
-const format = require('date-fns/format');
-const formatInTimeZone = require('date-fns-tz/formatInTimeZone');
+const { format } = require('date-fns/format');
+const { formatInTimeZone } = require('date-fns-tz/formatInTimeZone');
 
 const FORMAT_FULL = 'Pp';
 const FORMAT_DATE = 'yyyy-MM-dd';

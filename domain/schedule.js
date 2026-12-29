@@ -3,11 +3,11 @@ const _ = require('lodash');
 
 const block = require('./block');
 
-const isWithinInterval = require('date-fns/isWithinInterval');
-const max = require('date-fns/max');
-const isBefore = require('date-fns/isBefore');
-const isAfter = require('date-fns/isAfter');
-const isEqual = require('date-fns/isEqual');
+const { isWithinInterval } = require('date-fns/isWithinInterval');
+const { max } = require('date-fns/max');
+const { isBefore } = require('date-fns/isBefore');
+const { isAfter } = require('date-fns/isAfter');
+const { isEqual } = require('date-fns/isEqual');
 
 /**
  * Represents a block of time where there are no scheduled events; adds attributes for events that

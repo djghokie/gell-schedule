@@ -1,9 +1,5 @@
 const assert = require('assert');
 
-const validate = require('gell-session/validate');
-
-
-
 async function doCancel(sessionId, reason, deps) {
 	assert(sessionId, 'sessionId is required');
 	assert(deps, 'deps is required');
@@ -272,8 +268,6 @@ async function action(event) {
  * @param {*} event 
  */
 exports.effect = async function(event) {
-	validate.basic(event);
-
 	const { params={}, context={}, deps } = event;
 	
 	const { updateOperation='session.cancel' } = params;

@@ -1,8 +1,6 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const validate = require('gell-session/validate');
-
 /**
  * Returns scheduled events by type
  * 
@@ -13,8 +11,6 @@ const validate = require('gell-session/validate');
  * @returns 
  */
 exports.effect = async function(event) {
-    validate.basic(event);
-
     const { params={}, context={}, deps } = event;
 
     const { type, ts, endTs } = params;
@@ -53,8 +49,6 @@ exports.effect = async function(event) {
  * @param {*} event 
  */
 exports.api = async function(event) {
-    validate.basic(event);
-
     const { context={}, deps } = event;
 
     const { logger } = deps.resolve('logger');

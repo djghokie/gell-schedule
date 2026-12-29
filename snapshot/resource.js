@@ -24,8 +24,6 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const validate = require('gell-session/validate');
-
 const recurring = require('./recurring');
 const scheduled = require('./scheduled');
 
@@ -38,8 +36,6 @@ const scheduled = require('./scheduled');
  * @returns 
  */
 exports.api = async function(event) {
-	validate.basic(event);
-
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;
