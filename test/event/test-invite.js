@@ -1,14 +1,14 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
-const invite = require('../../event/invite');
-const invitation = require('../../domain/invitation');
+import * as invite from '../../event/invite.js';
+import * as invitation from '../../domain/invitation.js';
 // const resource = require('../../domain/resource');
 
-const scheduleScenario = require('../../scenario/schedule');
-const { assertEvent } = require('../../ut/assert');
+import scheduleScenario from '../../scenario/schedule.js';
+import { assertEvent } from '../../ut/assert.js';
 
 describe('invite event', function() {
 	let event, resource_, plan_;

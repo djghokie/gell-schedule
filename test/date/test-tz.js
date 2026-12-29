@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const tz = require('../../date/tz');
+import * as tz from '../../date/tz.js';
 
 const TIME_ZONE = 'America/Denver';
 

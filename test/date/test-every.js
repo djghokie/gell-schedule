@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const every = require('../../date/every');
+import every from '../../date/every.js';
 
 describe('every stream', function() {
 	

@@ -1,6 +1,6 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { fromTimestamp } = require('../../domain/day');
+import { fromTimestamp } from '../../domain/day.js';
 
 const TZ = 'America/Phoenix';
 

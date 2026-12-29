@@ -1,11 +1,11 @@
-const assert = require('assert');
-const { v4: uuid } = require('uuid');
-const drain = require('gell/stream/drain');
-const { array: arraySink } = require('gell/stream/sink');
-const session = require('gell-session/domain/session');
-const calendar = require('gell-calendar/domain/calendar');
-const schedule = require('gell-schedule/recurring/domain/schedule');
-const scheduler = require('gell-schedule/scheduler/daily');
+import assert from 'node:assert';
+import { v4 as uuid } from 'uuid';
+import drain from 'gell/stream/drain.js';
+import { array as arraySink } from 'gell/stream/sink.js';
+import session from 'gell-session/domain/session.js';
+import calendar from 'gell-calendar/domain/calendar.js';
+import * as schedule from '../recurring/domain/schedule.js';
+import scheduler from '../scheduler/daily.js';
 
 /**
  * WIP: parameterize named query for retrieving recurring sessions
@@ -15,7 +15,7 @@ const scheduler = require('gell-schedule/scheduler/daily');
  * @param {*} event 
  * @returns 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;

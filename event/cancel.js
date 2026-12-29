@@ -1,4 +1,4 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
 async function doCancel(sessionId, reason, deps) {
 	assert(sessionId, 'sessionId is required');
@@ -267,7 +267,7 @@ async function action(event) {
  * 
  * @param {*} event 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { params={}, context={}, deps } = event;
 	
 	const { updateOperation='session.cancel' } = params;

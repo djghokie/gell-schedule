@@ -1,6 +1,6 @@
-const _ = require('lodash');
+import _ from 'lodash';
 
-const { add } = require('date-fns');
+import { add } from 'date-fns';
 
 function futureTs(tsAttribute="startTs", durationAttribute="duration") {
 	return function(actor) {
@@ -14,7 +14,9 @@ function futureTs(tsAttribute="startTs", durationAttribute="duration") {
 	}
 }
 
-module.exports = {
+const endTs = futureTs();
+
+export {
 	futureTs,
-	endTs: futureTs()
+	endTs
 }

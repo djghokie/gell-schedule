@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-exports['scheduled.recurring'] = function(items, { resourceId, startTs, endTs }) {
+const scheduledRecurring = function(items, { resourceId, startTs, endTs }) {
 	assert(resourceId, `query (name=scheduled.recurring) missing required parameter (name=resourceId)`);
 	assert(startTs, `query (name=scheduled.recurring) missing required parameter (name=startTs)`);
 	assert(endTs, `query (name=scheduled.recurring) missing required parameter (name=endTs)`);
@@ -13,4 +13,8 @@ exports['scheduled.recurring'] = function(items, { resourceId, startTs, endTs })
 				// && s$.startTs >= startTs
 				// && s$.endTs <= endTs
 	});
+}
+
+export {
+	scheduledRecurring as 'scheduled.recurring'
 }

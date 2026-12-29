@@ -1,14 +1,14 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { State } = require('gell');
-const drain = require('gell/stream/drain');
-const { array: arraySink } = require('gell/stream/sink');
+import { State } from 'gell';
+import drain from 'gell/stream/drain.js';
+import { array as arraySink } from 'gell/stream/sink.js';
 
-const scheduler = require('../../scheduler/daily');
-const calendar = require('../../domain/calendar');
-const schedule = require('../../recurring/domain/schedule');
-const { assertEvent, assertTimestamp } = require('../../ut/assert');
+import scheduler from '../../scheduler/daily.js';
+import * as calendar from '../../domain/calendar.js';
+import * as schedule from '../../recurring/domain/schedule.js';
+import { assertEvent, assertTimestamp } from '../../ut/assert.js';
 
 describe('daily scheduler', function() {
 	let schedule_, calendar_, $scheduler;

@@ -1,9 +1,9 @@
-const assert = require('assert');
-const { v4: uuid } = require('uuid');
+import assert from 'node:assert';
+import { v4 as uuid } from 'uuid';
 
-const { alias } = require('gell-domain/binding/attributes');
+import { alias } from 'gell-domain/binding/attributes';
 
-const Timeline = require('./timeline');
+import Timeline from './timeline.js';
 
 const scheduleAttributes = {
 	startTs: {
@@ -116,7 +116,7 @@ function materialize(event$={}) {
 	return event_;
 }
 
-module.exports = {
+export {
 	model,
 	scheduleAttributes, // WIP: temp
 	materialize

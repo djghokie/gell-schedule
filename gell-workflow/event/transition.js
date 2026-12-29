@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-exports.effect = async function(event) {
+export async function effect(event) {
     const { context={}, params={}, deps } = event;
 
     const { workflow_, $txn } = context;

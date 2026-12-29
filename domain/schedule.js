@@ -1,13 +1,13 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const block = require('./block');
+import * as block from './block.js';
 
-const { isWithinInterval } = require('date-fns/isWithinInterval');
-const { max } = require('date-fns/max');
-const { isBefore } = require('date-fns/isBefore');
-const { isAfter } = require('date-fns/isAfter');
-const { isEqual } = require('date-fns/isEqual');
+import { isWithinInterval } from 'date-fns/isWithinInterval';
+import { max } from 'date-fns/max';
+import { isBefore } from 'date-fns/isBefore';
+import { isAfter } from 'date-fns/isAfter';
+import { isEqual } from 'date-fns/isEqual';
 
 /**
  * Represents a block of time where there are no scheduled events; adds attributes for events that
@@ -335,7 +335,7 @@ function materialize(schedule$={}, klass=Schedule) {
 	return schedule_;
 }
 
-module.exports = {
+export {
 	Schedule,
 	model,
 	materialize

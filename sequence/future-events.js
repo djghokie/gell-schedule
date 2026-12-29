@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
-const { isFuture } = require('date-fns/isFuture');
+import { isFuture } from 'date-fns/isFuture';
 
 const DEFAULTS = {
 	startAttribute: 'startTs',
@@ -86,4 +86,4 @@ function* futureEvents(schedule, deps, options={}) {
 	while (true) args = yield doSchedule(args);
 }
 
-module.exports = futureEvents;
+export default futureEvents;

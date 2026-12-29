@@ -2,12 +2,12 @@
  * Models a Schedule query
  */
 
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { ScheduleDate, fromString } = require('./date');
+import { ScheduleDate, fromString } from './date.js';
 
-const { set } = require('date-fns/set');
+import { set } from 'date-fns/set';
 
 /**
  * WIP: this should use gell-calendar timestamp definitions
@@ -57,7 +57,7 @@ function materialize(query) {
 	}
 }
 
-module.exports = {
+export {
 	fromTimestamp,
 	materialize
 }

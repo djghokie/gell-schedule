@@ -1,4 +1,4 @@
-exports['session.schedule'] = {
+const sessionSchedule = {
     name: 'session.schedule',
     description: 'modify the start, end timestamps for a session',
     parameters: {
@@ -36,3 +36,6 @@ exports['session.schedule'] = {
     }
 }
 
+export {
+	sessionSchedule as 'session.schedule'
+}

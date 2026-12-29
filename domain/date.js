@@ -2,16 +2,16 @@
  * Factory functions for creating ScheduleDates
  */
 
-const assert = require('assert');
+import assert from 'node:assert';
 
-const _ = require('lodash');
+import _ from 'lodash';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
-const { fromZonedTime } = require('date-fns-tz/fromZonedTime');
-const { toZonedTime } = require('date-fns-tz/toZonedTime');
-const { format } = require('date-fns-tz/format');
-const { getTimezoneOffset } = require('date-fns-tz/getTimezoneOffset');
+import { fromZonedTime } from 'date-fns-tz/fromZonedTime';
+import { toZonedTime } from 'date-fns-tz/toZonedTime';
+import { format } from 'date-fns-tz/format';
+import { getTimezoneOffset } from 'date-fns-tz/getTimezoneOffset';
 
 /**
  * Abstracts a javascript Date for the purposes of scheduling
@@ -135,7 +135,7 @@ function fromString(formattedDate, timeZone) {
 	return new ScheduleDate(date.getTime());
 }
 
-module.exports = {
+export {
 	ScheduleDate,
 	fromString
 }

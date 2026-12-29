@@ -1,10 +1,10 @@
-const { fromDate } = require('./block');
+import { fromDate } from './block.js';
 
-const { format } = require('date-fns/format');
+import { format } from 'date-fns/format';
 
-const { add } = require('date-fns');
-const { sub } = require('date-fns/sub');
-const { toZonedTime } = require('date-fns-tz/toZonedTime');
+import { add } from 'date-fns';
+import { sub } from 'date-fns/sub';
+import { toZonedTime } from 'date-fns-tz/toZonedTime';
 
 function fromTimestamp(ts, timeZone) {
 	let zoned = toZonedTime(ts, timeZone);
@@ -33,7 +33,7 @@ function tomorrow(timeZone) {
 /**
  * WIP: all of these functions should use calendar domain going forward
  */
-module.exports = {
+export {
 	fromTimestamp,
 
 	yesterday,

@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const cancel = require('../../event/cancel');
+import * as cancel from '../../event/cancel.js';
 
-const scheduleScenario = require('../../scenario/schedule');
+import scheduleScenario from '../../scenario/schedule.js';
 
 describe('cancel event', function() {
 	let event, plan_;

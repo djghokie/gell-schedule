@@ -1,4 +1,4 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
 /**
  * Snapshot all events for a given resource bounded by a start and end timestamp
@@ -9,7 +9,7 @@ const assert = require('assert');
  * @param {*} event 
  * @returns 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;

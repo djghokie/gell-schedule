@@ -1,8 +1,8 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const standard = require('gell-calendar/standard');
-const timePeriod = require('gell-calendar/domain/timeperiod');
+import standard from 'gell-calendar/standard.js';
+import timePeriod from 'gell-calendar/domain/timeperiod.js';
 
 const DAY = timePeriod.materialize(standard.day);
 const WEEK = timePeriod.materialize(standard.week);
@@ -56,7 +56,7 @@ function year(date=Date.now(), timeZone) {
 	return YEAR.instance(date);
 }
 
-module.exports = {
+export {
 	isCalendar,
 
 	day,

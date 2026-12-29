@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-exports.__metadata = {
+export const __metadata = {
     name: 'scheduled.future',
     description: '"scheduled.future" event',
     triggers: {
@@ -10,7 +10,7 @@ exports.__metadata = {
     }
 }
 
-exports.effect = async function(event) {
+export async function effect(event) {
     const { context={}, deps } = event;
 
     const { logger } = deps.resolve('logger');
@@ -20,7 +20,7 @@ exports.effect = async function(event) {
     throw new Error('NYI');
 }
 
-exports.action = async function(event) {
+export async function action(event) {
     const { params={}, deps } = event
 
     const { logger } = deps.resolve('logger')

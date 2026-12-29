@@ -17,7 +17,7 @@
  * @param {*} start 
  * @param {*} end 
  */
-exports.stream = function*(def, start=Date.now(), end) {
+export function* stream(def, start=Date.now(), end) {
 	let current = start;
 
 	/**

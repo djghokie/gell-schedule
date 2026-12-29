@@ -1,8 +1,8 @@
-const _ = require('lodash');
+import _ from 'lodash';
 
-const { stepUp } = require('./util');
+import { stepUp } from './util.js';
 
-const { add, isAfter } = require('date-fns');
+import { add, isAfter } from 'date-fns';
 
 const DEFAULTS = {
 	start: new Date(),
@@ -25,7 +25,7 @@ const DEFAULTS = {
  * @param {*} options 
  * @returns 
  */
-module.exports = function* every(increment={ hours: 1 }, options={}) {
+export default function* every(increment={ hours: 1 }, options={}) {
 	const mergedOptions = _.defaults(options, DEFAULTS);
 
 	const { start, end, snapTo, f } = mergedOptions;

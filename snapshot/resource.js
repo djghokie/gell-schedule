@@ -21,11 +21,11 @@
  *      - type
  */
 
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const recurring = require('./recurring');
-const scheduled = require('./scheduled');
+import * as recurring from './recurring.js';
+import * as scheduled from './scheduled.js';
 
 /**
  * Return all scheduled sessions and repeating instances for a resource
@@ -35,7 +35,7 @@ const scheduled = require('./scheduled');
  * @param {*} event 
  * @returns 
  */
-exports.api = async function(event) {
+export async function api(event) {
 	const { deps, params={} } = event;
 
 	const { resourceId, startTs, endTs } = params;

@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { add } = require('date-fns');
+import { add } from 'date-fns';
 
 /**
  * Schedules a target session
@@ -29,7 +29,7 @@ const { add } = require('date-fns');
  * 
  * @param {*} event 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { params={}, context={} } = event;
 	
 	const { startTs, endTs, updateOperation='session.schedule' } = params;

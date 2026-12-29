@@ -1,6 +1,6 @@
 const TABLE = 'dynamodb.table.session';
 
-exports['scheduled.type.timerange'] = {
+const scheduledTypeTimerange = {
     name: 'scheduled.type.timerange',
     description: 'query for scheduled sessions by timestamp range',
     parameters: {
@@ -51,7 +51,7 @@ exports['scheduled.type.timerange'] = {
 /**
  * WIP: not yet tested
  */
-exports['scheduled.type.future'] = {
+const scheduledTypeFuture = {
     name: 'scheduled.type.future',
     description: 'query for events scheduled in the future',
     parameters: {
@@ -94,7 +94,7 @@ exports['scheduled.type.future'] = {
 /**
  * WIP: not yet tested
  */
-exports['scheduled.resource.timerange'] = {
+const scheduledResourceTimerange = {
     name: 'scheduled.resource.timerange',
     description: 'query events for resource, scheduled within a time range',
     parameters: {
@@ -152,3 +152,9 @@ exports['scheduled.resource.timerange'] = {
         return q;
     }
 };
+
+export {
+	scheduledTypeTimerange as 'scheduled.type.timerange',
+	scheduledTypeFuture as 'scheduled.type.future',
+	scheduledResourceTimerange as 'scheduled.resource.timerange'
+}

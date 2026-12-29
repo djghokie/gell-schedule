@@ -1,4 +1,4 @@
-const {
+import {
 	add,
 	startOfYear,
 	startOfMonth,
@@ -6,7 +6,7 @@ const {
 	startOfHour,
 	startOfMinute,
 	startOfSecond,
-} = require('date-fns');
+} from 'date-fns';
 
 /**
  * WIP: doesn't work exactly right
@@ -31,6 +31,6 @@ function stepUp(from, duration) {
 	return add(d, duration);
 }
 
-module.exports = {
+export {
 	stepUp
 }

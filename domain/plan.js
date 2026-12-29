@@ -1,7 +1,7 @@
-const javascript = require('gell-domain/binding/javascript');
-const { alias } = require('gell-domain/binding/attributes');
-const session = require('gell-session/domain/session');
-const event = require('./event');
+import * as javascript from 'gell-domain/binding/javascript';
+import { alias } from 'gell-domain/binding/attributes';
+import session from 'gell-session/domain/session.js';
+import * as event from './event.js';
 
 const model = {
 	extends: [session.model],
@@ -23,8 +23,10 @@ const model = {
 	}
 }
 
-module.exports = {
+const materialize = plan$ => javascript.materialize(plan$, model);
+
+export {
 	model,
 
-	materialize: plan$ => javascript.materialize(plan$, model)
+	materialize
 }

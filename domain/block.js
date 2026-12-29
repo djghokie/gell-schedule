@@ -1,14 +1,14 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
-const { ScheduleDate } = require('./date');
+import { ScheduleDate } from './date.js';
 
-const { add } = require('date-fns');
-const { fromZonedTime } = require('date-fns-tz/fromZonedTime');
-const { toZonedTime } = require('date-fns-tz/toZonedTime');
-const { format } = require('date-fns-tz/format');
+import { add } from 'date-fns';
+import { fromZonedTime } from 'date-fns-tz/fromZonedTime';
+import { toZonedTime } from 'date-fns-tz/toZonedTime';
+import { format } from 'date-fns-tz/format';
 
 /**
  * WIP
@@ -160,7 +160,7 @@ function fromDuration(ts, duration) {
 	return new TimeBlock(ts, end.getTime());
 }
 
-module.exports = {
+export {
 	TimeBlock,
 	model,
 	fromDate,

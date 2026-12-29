@@ -1,12 +1,12 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { State } = require('gell');
-const { init } = require('gell/future');
-const delegatingSink = require('gell/stream/delegate');
+import { State } from 'gell';
+import { init } from 'gell/future/index.js';
+import delegatingSink from 'gell/stream/delegate.js';
 
-const futureEvents = require('../../sequence/future-events');
+import futureEvents from '../../sequence/future-events.js';
 
-const schedule = require('node-schedule');
+import schedule from 'node-schedule';
 
 function mockTrigger(event) {
 	assert(event);

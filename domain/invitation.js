@@ -1,6 +1,6 @@
-const javascript = require('gell-domain/binding/javascript');
-const session = require('gell-session/domain/session');
-const event = require('./event');
+import * as javascript from 'gell-domain/binding/javascript';
+import session from 'gell-session/domain/session.js';
+import * as event from './event.js';
 
 const TYPE = 'INVITATION'
 
@@ -41,10 +41,12 @@ const model = {
 	}
 }
 
-module.exports = {
+const materialize = invitation$ => javascript.materialize(invitation$, model);
+
+export {
 	TYPE,
 
 	model,
 
-	materialize: invitation$ => javascript.materialize(invitation$, model)
+	materialize
 }

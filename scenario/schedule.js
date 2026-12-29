@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const plan = require('../domain/plan');
+import * as plan from '../domain/plan.js';
 
-module.exports = async function* scheduleScenario(planner, parentId, deps) {
+export default async function* scheduleScenario(planner, parentId, deps) {
 	assert(!_.isUndefined(planner), 'planner is required');
 	assert(deps, 'deps is required');
 

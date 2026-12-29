@@ -3,9 +3,9 @@
  * 	- that implementation would now be a CALENDAR
  */
 
-const javascript = require("gell-domain/binding/javascript");
+import * as javascript from 'gell-domain/binding/javascript';
 
-const session = require('gell-session/domain/session');
+import session from 'gell-session/domain/session.js';
 
 const model = {
 	extends: [session.model],
@@ -39,7 +39,7 @@ function starting(date=Date.now(), duration) {
 	});
 }
 
-module.exports = {
+export {
 	model,
 
 	materialize,

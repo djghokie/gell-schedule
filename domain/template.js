@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const javascript = require('gell-domain/binding/javascript');
+import * as javascript from 'gell-domain/binding/javascript';
 
 const model = {
 	attributes: {
@@ -11,7 +11,9 @@ const model = {
 	}
 }
 
-module.exports = {
+const materialize = template$ => javascript.materialize(template$, model);
+
+export {
 	model,
-	materialize: template$ => javascript.materialize(template$, model),
+	materialize,
 }

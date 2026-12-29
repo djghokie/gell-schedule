@@ -1,6 +1,6 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { stepUp } = require('../../date/util');
+import { stepUp } from '../../date/util.js';
 
 describe('date utils', function() {
 	describe('step up', function() {

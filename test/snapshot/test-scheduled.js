@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const eventDomain = require('../../domain/event');
+import * as eventDomain from '../../domain/event.js';
 
-const scheduled = require('../../snapshot/scheduled');
+import * as scheduled from '../../snapshot/scheduled.js';
 
 const testData = [{
     parentId: 'foo',

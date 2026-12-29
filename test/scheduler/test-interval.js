@@ -1,7 +1,7 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const every = require('../../date/every');
-const scheduler = require('../../scheduler/interval');
+import every from '../../date/every.js';
+import scheduler from '../../scheduler/interval.js';
 
 describe('scheduler', function() {
 	it('first event', function() {

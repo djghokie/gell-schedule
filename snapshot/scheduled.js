@@ -1,5 +1,5 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
 /**
  * Returns scheduled events by type
@@ -10,7 +10,7 @@ const _ = require('lodash');
  * @param {*} event 
  * @returns 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
     const { params={}, context={}, deps } = event;
 
     const { type, ts, endTs } = params;
@@ -48,7 +48,7 @@ exports.effect = async function(event) {
  * 
  * @param {*} event 
  */
-exports.api = async function(event) {
+export async function api(event) {
     const { context={}, deps } = event;
 
     const { logger } = deps.resolve('logger');

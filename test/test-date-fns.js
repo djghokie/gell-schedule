@@ -1,7 +1,7 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { set, parse } = require('date-fns');
-const { fromZonedTime } = require('date-fns-tz');
+import { set, parse } from 'date-fns';
+import { fromZonedTime } from 'date-fns-tz';
 
 describe('date fns', function() {
 	it('test from string', function() {

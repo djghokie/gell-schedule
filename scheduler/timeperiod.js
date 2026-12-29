@@ -1,13 +1,13 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const {
+import {
 	set,
 	add,
-} = require('date-fns');
+} from 'date-fns';
 
-const calendar = require('../domain/calendar');
-const event = require('../domain/event');
-const { endTs: endAttribute } = require('../domain/attributes');
+import * as calendar from '../domain/calendar.js';
+import * as event from '../domain/event.js';
+import { endTs as endAttribute } from '../domain/attributes.js';
 
 const DEFAULT_OPTIONS = {
 }
@@ -47,7 +47,7 @@ const DEFAULT_OPTIONS = {
  * @param {*} timePeriod_ 
  * @param {*} options 
  */
-module.exports = function* scheduler(schedule_, calendar_, timePeriod_, options=DEFAULT_OPTIONS) {
+export default function* scheduler(schedule_, calendar_, timePeriod_, options=DEFAULT_OPTIONS) {
 	assert(schedule_);
 	calendar.isCalendar(calendar_);
 	assert(timePeriod_);

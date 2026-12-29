@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { ScheduleDate, fromString } = require('../../domain/date');
+import { ScheduleDate, fromString } from '../../domain/date.js';
 
-const { format } = require('date-fns');
+import { format } from 'date-fns';
 
 const TZ = 'America/Phoenix';
 

@@ -1,11 +1,11 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const session = require('gell-session/domain/session');
+import session from 'gell-session/domain/session.js';
 
-const schedule = require('../../event/schedule');
-const scheduleScenario = require('../../scenario/schedule');
-const { assertEvent, assertTimestamp } = require('../../ut/assert');
+import * as schedule from '../../event/schedule.js';
+import scheduleScenario from '../../scenario/schedule.js';
+import { assertEvent, assertTimestamp } from '../../ut/assert.js';
 
 describe('schedule event', function() {
 	let event, plan_;

@@ -1,13 +1,13 @@
 process.env.DYNAMODB_PREFIX = 'local';
 
-const { default: DependencyContainer } = require('gell-dependency/container');
-const Store = require('gell-aws-dynamodb/mock/store');
-const { compile } = require('gell-domain/type/compiler');
+import DependencyContainer from 'gell-dependency/container';
+import Store from 'gell-aws-dynamodb/mock/store.js';
+import { compile } from 'gell-domain/type/compiler';
 
-const queries = require('../queries');
+import * as queries from '../queries.js';
 
-exports.mochaGlobalSetup = z => {}
-exports.mochaGlobalTeardown = z => {}
+export const mochaGlobalSetup = z => {}
+export const mochaGlobalTeardown = z => {}
 
 function beforeAll() {
 	const logger = console;
@@ -52,7 +52,7 @@ async function setupOrg() {
 	// await this.orgStore.save({ id: 'PEAKSHUTTLE' });
 }
 
-exports.mochaHooks = {
+export const mochaHooks = {
 	beforeAll: [beforeAll],
 
 	beforeEach: [setupContext, setupOrg]

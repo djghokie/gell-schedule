@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const Timeline = require('../../domain/timeline');
+import Timeline from '../../domain/timeline.js';
 
-const { add, intervalToDuration } = require('date-fns');
+import { add, intervalToDuration } from 'date-fns';
 
 describe('timeline', function() {
 	let ts, timeline;

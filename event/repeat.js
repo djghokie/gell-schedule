@@ -1,5 +1,5 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
 /**
  * Schedule a given session to repeat according to a recurring event schedule
@@ -15,7 +15,7 @@ const _ = require('lodash');
  * @param {*} event 
  * @returns 
  */
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { params={}, context={} } = event;
 
 	const { startTs, days, endDate, updateOperation='session.repeat' } = params;

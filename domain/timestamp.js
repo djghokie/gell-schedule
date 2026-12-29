@@ -1,5 +1,5 @@
-const { format } = require('date-fns/format');
-const { formatInTimeZone } = require('date-fns-tz/formatInTimeZone');
+import { format } from 'date-fns/format';
+import { formatInTimeZone } from 'date-fns-tz/formatInTimeZone';
 
 const FORMAT_FULL = 'Pp';
 const FORMAT_DATE = 'yyyy-MM-dd';
@@ -21,7 +21,7 @@ function formattedDate(tsAttribute='ts', tzAttribute='timeZone') {
 	return formatted(tsAttribute, tzAttribute, FORMAT_DATE);
 }
 
-module.exports = {
+export {
 	formatted,
 	formattedDate
 }

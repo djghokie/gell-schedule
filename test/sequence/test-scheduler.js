@@ -1,13 +1,13 @@
-const assert = require('assert');
-const _ = require('lodash');
-const when = require('when');
+import assert from 'node:assert';
+import _ from 'lodash';
+import when from 'when';
 
-const { init } = require('gell/future');
-const { collector } = require('gell/future/ut');
+import { init } from 'gell/future/index.js';
+import { collector } from 'gell/future/ut.js';
 
-const schedule = require('node-schedule');
+import schedule from 'node-schedule';
 
-const scheduler = require('../../sequence/scheduler');
+import scheduler from '../../sequence/scheduler.js';
 
 describe('scheduler', function() {
 	let $dispatcher, dispatcher_, deps;

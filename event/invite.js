@@ -1,7 +1,7 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const invitation = require('../domain/invitation');
-const schedule = require('../event/schedule');
+import * as invitation from '../domain/invitation.js';
+import * as schedule from '../event/schedule.js';
 
 async function doInvite(context, deps) {
 	const { event_, resource_, invitation_=invitation.materialize(), $txn } = context;
@@ -43,7 +43,7 @@ async function doInvite(context, deps) {
 	return invitation_;
 }
 
-exports.effect = async function(event) {
+export async function effect(event) {
 	const { deps, context={} } = event;
 
 	return doInvite(context, deps);

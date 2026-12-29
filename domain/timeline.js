@@ -1,10 +1,10 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { Schedule } = require('./schedule');
-const { TimeBlock } = require('./block');
+import { Schedule } from './schedule.js';
+import { TimeBlock } from './block.js';
 
-const { add, sub } = require('date-fns');
+import { add, sub } from 'date-fns';
 
 const FORMAT = 'yyyy-MM-dd HH:mm';
 
@@ -127,4 +127,4 @@ class Timeline extends Schedule {
 
 }
 
-module.exports = Timeline;
+export default Timeline;

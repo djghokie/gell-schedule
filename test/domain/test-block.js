@@ -1,9 +1,9 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { TimeBlock, fromDate } = require('../../domain/block');
+import { TimeBlock, fromDate } from '../../domain/block.js';
 
-const { add, isWithinInterval, format } = require('date-fns');
-const { toZonedTime } = require('date-fns-tz/toZonedTime');
+import { add, isWithinInterval, format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz/toZonedTime';
 
 describe('time block', function() {
 	let block, start, end;

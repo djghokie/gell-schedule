@@ -1,16 +1,16 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const {
+import {
 	getHours,
 	getMinutes,
 	getDay,
 	set,
 	add,
-} = require('date-fns');
+} from 'date-fns';
 
-const calendar = require('../domain/calendar');
-const event = require('../domain/event');
-const { endTs: endAttribute } = require('../domain/attributes');
+import * as calendar from '../domain/calendar.js';
+import * as event from '../domain/event.js';
+import { endTs as endAttribute } from '../domain/attributes.js';
 
 const DAYS_OF_WEEK = [
 	'sunday',
@@ -76,7 +76,7 @@ const DEFAULT_OPTIONS = {
  * @param {*} calendar_ 
  * @param {*} options 
  */
-module.exports = function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIONS) {
+export default function* scheduler(schedule_, calendar_, options=DEFAULT_OPTIONS) {
 	assert(schedule_);
 	calendar.isCalendar(calendar_);
 

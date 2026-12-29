@@ -1,13 +1,13 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const schedule = require('node-schedule');
+import schedule from 'node-schedule';
 
-const { State } = require('gell');
-const delegatingSink = require('gell/stream/delegate');
-const drain = require('gell/stream/drain');
+import { State } from 'gell';
+import delegatingSink from 'gell/stream/delegate.js';
+import drain from 'gell/stream/drain.js';
 
-const { format } = require('date-fns');
+import { format } from 'date-fns';
 
 const DEFAULT_OPTIONS = {
 	syncSchedule: { second: 0 },
@@ -21,7 +21,7 @@ const DEFAULT_OPTIONS = {
  * 
  * WIP: currently triggers function is optional
  */
-module.exports = function* scheduler(triggersF, deps, options={}) {
+export default function* scheduler(triggersF, deps, options={}) {
 	assert(deps.find('logger', true), 'must define logger dependency');
 	assert(deps.find('$dispatcher', true), 'must define $dispatcher dependency');
 

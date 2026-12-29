@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const event = require('../../domain/event');
+import * as event from '../../domain/event.js';
 
-const { assertTimestamp } = require('../../ut/assert');
+import { assertTimestamp } from '../../ut/assert.js';
 
 describe('event domain', function() {
 	describe('materialize', function() {

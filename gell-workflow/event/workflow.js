@@ -3,9 +3,9 @@
  * 	- based on SESSION abstraction
  */
 
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
 /**
  * WIP: this is one potential approach to this
@@ -30,7 +30,7 @@ function* workflow(key, deps) {
  * 		- workflowStore
  * 		- $lookup, $update futures
  */
-exports.transition = async function(key, status, deps) {
+export async function transition(key, status, deps) {
 	assert(key, 'key is required');
 	assert(status, 'status is required');
 	assert(deps, 'deps is required');

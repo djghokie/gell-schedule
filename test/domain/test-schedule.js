@@ -1,10 +1,10 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'node:assert';
+import _ from 'lodash';
 
-const { Schedule } = require('../../domain/schedule');
-const { TimeBlock } = require('../../domain/block');
+import { Schedule } from '../../domain/schedule.js';
+import { TimeBlock } from '../../domain/block.js';
 
-const { intervalToDuration, add, sub, isEqual } = require('date-fns');
+import { intervalToDuration, add, sub, isEqual } from 'date-fns';
 
 /**
  * Creates events for unit tests

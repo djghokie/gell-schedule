@@ -1,10 +1,10 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const { State } = require('gell');
+import { State } from 'gell';
 
-const { format } = require('date-fns/format');
+import { format } from 'date-fns/format';
 
-const { formattedDate } = require('../../domain/timestamp');
+import { formattedDate } from '../../domain/timestamp.js';
 
 describe('timestamp attributes', function() {
 	describe('formatted date attribute', function() {

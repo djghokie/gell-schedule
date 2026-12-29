@@ -1,6 +1,6 @@
-const assert = require('assert');
+import assert from 'node:assert';
 
-const every = require('../date/every');
+import every from '../date/every.js';
 
 /**
  * WIP: spitballing on a approach to scheduling repeating events
@@ -17,7 +17,7 @@ const every = require('../date/every');
  * 			- hard coded interval as SCHEDULE_INCREMENT
  * 	- 
  */
-module.exports = function* scheduler(startTs=Date.now(), interval={hours: 1}, endTs) {
+export default function* scheduler(startTs=Date.now(), interval={hours: 1}, endTs) {
 	const $every = every(interval, { start: startTs, yieldTimestamps: true });
 
 	yield {
