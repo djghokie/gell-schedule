@@ -84,7 +84,7 @@ export default function* scheduler(schedule_, calendar_, timePeriod_, options=DE
 	// WIP: i dont think this check should be here
 	const scheduleStart = calendarStart < basis ? basis : calendarStart;
 
-	const $forward = timePeriod_.forward(scheduleStart);
+	const $forward = timePeriod_.forward(scheduleStart, undefined, { yieldSnapshots: true });
 
 	/**
 	 * WIP: this is still kinda clunky
