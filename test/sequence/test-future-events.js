@@ -1,8 +1,8 @@
 import assert from 'node:assert';
 
-import { State } from 'gell';
-import { init } from 'gell/future/index.js';
-import delegatingSink from 'gell/stream/delegate.js';
+import State from 'gell-state';
+import init from 'gell-future';
+import delegatingSink from 'gell-streamz/delegate';
 
 import futureEvents from '../../sequence/future-events.js';
 

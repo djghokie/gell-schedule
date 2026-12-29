@@ -5,7 +5,7 @@
 
 import assert from 'node:assert';
 
-import { State } from 'gell';
+import State from 'gell-state';
 
 /**
  * WIP: this is one potential approach to this

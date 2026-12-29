@@ -1,9 +1,10 @@
 import assert from 'node:assert';
 import { v4 as uuid } from 'uuid';
-import drain from 'gell/stream/drain.js';
-import { array as arraySink } from 'gell/stream/sink.js';
+import drain from 'gell-streamz/drain';
+import { array as arraySink } from 'gell-streamz/sink';
 import session from 'gell-session/domain/session.js';
-import calendar from 'gell-calendar/domain/calendar.js';
+import { materialize } from 'gell-domain/binding/javascript';
+import calendar from 'gell-calendar/domain/calendar';
 import * as schedule from '../recurring/domain/schedule.js';
 import scheduler from '../scheduler/daily.js';
 
@@ -32,10 +33,10 @@ export async function effect({ deps, params={} }) {
 	// const inRange$ = recurring$.filter(r => r.startTs < endTs);
 	const inRange$ = recurring$;
 
-	const calendar_ = calendar.materialize({
+	const calendar_ = materialize({
 		startTs,
 		endTs
-	});
+	}, calendar);
 
 	const generated = await Promise.all(inRange$.map(async e$ => {
 		logger.debug(`generating recurring events (${e$.recurringDays})`);

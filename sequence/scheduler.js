@@ -3,9 +3,9 @@ import _ from 'lodash';
 
 import schedule from 'node-schedule';
 
-import { State } from 'gell';
-import delegatingSink from 'gell/stream/delegate.js';
-import drain from 'gell/stream/drain.js';
+import State from 'gell-state';
+import delegatingSink from 'gell-streamz/delegate';
+import drain from 'gell-streamz/drain';
 
 import { format } from 'date-fns';
 

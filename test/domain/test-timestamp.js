@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 
-import { State } from 'gell';
+import State from 'gell-state';
 
 import { format } from 'date-fns/format';
 

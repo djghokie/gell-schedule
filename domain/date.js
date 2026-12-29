@@ -6,7 +6,7 @@ import assert from 'node:assert';
 
 import _ from 'lodash';
 
-import { State } from 'gell';
+import State from 'gell-state';
 
 import { fromZonedTime } from 'date-fns-tz/fromZonedTime';
 import { toZonedTime } from 'date-fns-tz/toZonedTime';

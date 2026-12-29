@@ -1,9 +1,9 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import { State } from 'gell';
-import drain from 'gell/stream/drain.js';
-import { array as arraySink } from 'gell/stream/sink.js';
+import State from 'gell-state';
+import drain from 'gell-streamz/drain';
+import { array as arraySink } from 'gell-streamz/sink';
 
 import scheduler from '../../scheduler/daily.js';
 import * as calendar from '../../domain/calendar.js';

@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import { State } from 'gell';
+import State from 'gell-state';
 
 import * as invite from '../../event/invite.js';
 import * as invitation from '../../domain/invitation.js';

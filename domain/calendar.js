@@ -1,13 +1,10 @@
 import assert from 'node:assert';
 import _ from 'lodash';
 
-import standard from 'gell-calendar/standard.js';
-import timePeriod from 'gell-calendar/domain/timeperiod.js';
+import { day as DAY, week as WEEK, month as MONTH, year as YEAR } from 'gell-calendar/standard';
+import { TimePeriods } from 'gell-calendar/domain/timeperiods';
 
-const DAY = timePeriod.materialize(standard.day);
-const WEEK = timePeriod.materialize(standard.week);
-const MONTH = timePeriod.materialize(standard.month);
-const YEAR = timePeriod.materialize(standard.year);
+const timePeriods = new TimePeriods(DAY, WEEK, MONTH, YEAR);
 
 function isCalendar(calendar_) {
 	assert(calendar_ && calendar_.snapshotPartial, `calendar argument must be a State`);
@@ -26,7 +23,7 @@ function isCalendar(calendar_) {
 function day(date=Date.now(), timeZone) {
 	if (timeZone) throw new Error('NYI');
 
-	return DAY.instance(date);
+	return timePeriods.instance(DAY.id, date);
 }
 
 /**
@@ -35,7 +32,7 @@ function day(date=Date.now(), timeZone) {
 function week(date, timeZone) {
 	if (timeZone) throw new Error('NYI');
 
-	return WEEK.instance(date);
+	return timePeriods.instance(WEEK.id, date);
 }
 
 /**
@@ -44,7 +41,7 @@ function week(date, timeZone) {
 function month(date=Date.now(), timeZone) {
 	if (timeZone) throw new Error('NYI');
 
-	return MONTH.instance(date);
+	return timePeriods.instance(MONTH.id, date);
 }
 
 /**
@@ -53,7 +50,7 @@ function month(date=Date.now(), timeZone) {
 function year(date=Date.now(), timeZone) {
 	if (timeZone) throw new Error('NYI');
 
-	return YEAR.instance(date);
+	return timePeriods.instance(YEAR.id, date);
 }
 
 export {

@@ -1,9 +1,9 @@
 import assert from 'node:assert';
 import _ from 'lodash';
-import when from 'when';
+import { setTimeout as delay } from 'node:timers/promises';
 
-import { init } from 'gell/future/index.js';
-import { collector } from 'gell/future/ut.js';
+import init from 'gell-future';
+import { collector } from 'gell-future/ut';
 
 import schedule from 'node-schedule';
 
@@ -19,7 +19,7 @@ describe('scheduler', function() {
 	})
 
 	function verifyDispatcher(delayTime, f) {
-		return when().delay(delayTime)
+		return delay(delayTime)
 			.then(z => schedule.gracefulShutdown())
 			.then(z => {
 				const dispatcher$ = dispatcher_.snapshot();
@@ -49,7 +49,7 @@ describe('scheduler', function() {
 
 		init(scheduler(undefined, deps, options));
 
-		await when().delay(1500);
+		await delay(1500);
 	})
 
 	describe('ingress', function() {
@@ -352,7 +352,7 @@ describe('scheduler', function() {
 		 * 	- see note in scheduler.doSchedule for more
 		 */
 		it('after ingress', async function() {
-			await when().delay(50);
+			await delay(50);
 
 			$ingress.next({
 				id: '101',
@@ -372,7 +372,7 @@ describe('scheduler', function() {
 		})
 		
 		it('after re-sync', async function() {
-			await when().delay(50);
+			await delay(50);
 
 			return verifyDispatcher(1500, dispatcher$ => {
 				assert.strictEqual(dispatcher$.count, 3);
