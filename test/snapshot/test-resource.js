@@ -13,7 +13,6 @@ describe('resource snapshot', function() {
 		this.store.queries.registerModule(queries);
 
 		event = this.event({ resourceId: '100' });
-		event.deps = this.deps.branch({ sessionStore: this.store });
 	})
 
 	describe('api', function() {

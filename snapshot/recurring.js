@@ -19,11 +19,11 @@ export async function effect({ deps, params={} }) {
 	assert(startTs, `startTs is required`);
 	assert(endTs, `endTs is required`);
 
-	const { logger, sessionStore } = deps.resolve('logger', 'sessionStore');
+	const { logger, store } = deps.resolve('logger', 'store');
 
 	logger.info(`fetching recurring scheduled sessions`);
 
-	const recurring$ = await sessionStore.drain('scheduled.recurring', { resourceId, startTs, endTs });
+	const recurring$ = await store.drain('scheduled.recurring', { resourceId, startTs, endTs });
 
 	/**
 	 * WIP: account for bug in gell-aws-dynamodb

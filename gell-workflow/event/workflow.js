@@ -25,7 +25,7 @@ function* workflow(key, deps) {
  * WIP: guard against invalid transitions
  * 	- update should be in transaction
  * 
- * WIP: sessionStore may not be the correct dependency
+ * WIP: store may not be the correct dependency
  * 	- a few options here
  * 		- workflowStore
  * 		- $lookup, $update futures
@@ -35,9 +35,9 @@ export async function transition(key, status, deps) {
 	assert(status, 'status is required');
 	assert(deps, 'deps is required');
 
-	const { sessionStore } = await deps.resolve('sessionStore');
+	const { store } = await deps.resolve('store');
 
-	const workflow$ = await sessionStore.lookup(key);
+	const workflow$ = await store.lookup(key);
 
 	assert(workflow$, `no workflow (key=${key}) found`);
 
@@ -47,7 +47,7 @@ export async function transition(key, status, deps) {
 	updates.set('updatedTs', Date.now(), 'put');
 	updates.set('status', status, 'put');
 
-	await sessionStore.update(updates);
+	await store.update(updates);
 
 	return workflow$;
 }
