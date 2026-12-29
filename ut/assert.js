@@ -8,6 +8,7 @@ import {
 	add,
 	format
 } from 'date-fns';
+import { fromZonedTime } from 'date-fns-tz';
 
 function dateFromArg(arg) {
 	assert(arg);
@@ -46,9 +47,11 @@ const assertTimestamp = {
 }
 
 const assertDate = {
-	same: (actual, expected) => {
+	same: (actual, expected, timeZone) => {
 		const actualD = dateFromArg(actual);
-		const expectedD = dateFromArg(expected);
+
+		let expectedD = dateFromArg(expected);
+		if (timeZone) expectedD = fromZonedTime(expectedD, timeZone);
 
 		return assertTimestamp.same(actualD.getTime(), expectedD.getTime());
 	}
