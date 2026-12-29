@@ -3,16 +3,8 @@ import _ from 'lodash';
 
 /**
  * Returns next scheduled event by type
- * 
- * NOTE
- *  - requires "store" dependency (gell-aws-dynamodb store)
- * 
- * @param {*} event 
- * @returns 
  */
-export async function effect(event) {
-    const { params={}, context={}, deps } = event;
-
+export async function effect({ params={}, context={}, deps }) {
     const { type } = params;
     assert(_.isString(type), 'type argument is required');
 

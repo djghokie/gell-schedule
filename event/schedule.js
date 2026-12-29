@@ -29,9 +29,7 @@ import { add } from 'date-fns';
  * 
  * @param {*} event 
  */
-export async function effect(event) {
-	const { params={}, context={} } = event;
-	
+export async function effect({ params={}, context={} }) {
 	const { startTs, endTs, updateOperation='session.schedule' } = params;
 	assert(_.isNumber(startTs), 'startTs is required');
 

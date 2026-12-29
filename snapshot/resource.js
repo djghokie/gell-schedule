@@ -31,13 +31,8 @@ import * as scheduled from './scheduled.js';
  * Return all scheduled sessions and repeating instances for a resource
  * 
  * WIP: should this be refactored to be an effect?
- * 
- * @param {*} event 
- * @returns 
  */
-export async function api(event) {
-	const { deps, params={} } = event;
-
+export async function api({ deps, params={} }) {
 	const { resourceId, startTs, endTs } = params;
 	assert(resourceId, `resourceId is required`);
 	assert(startTs, `startTs is required`);

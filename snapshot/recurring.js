@@ -11,13 +11,8 @@ import scheduler from '../scheduler/daily.js';
  * WIP: parameterize named query for retrieving recurring sessions
  * 
  * WIP: pass in domain object to materialize instances
- * 
- * @param {*} event 
- * @returns 
  */
-export async function effect(event) {
-	const { deps, params={} } = event;
-
+export async function effect({ deps, params={} }) {
 	const { resourceId, startTs, endTs } = params;
 	assert(resourceId, `resourceId is required`);
 	assert(startTs, `startTs is required`);

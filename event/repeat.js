@@ -15,9 +15,7 @@ import _ from 'lodash';
  * @param {*} event 
  * @returns 
  */
-export async function effect(event) {
-	const { params={}, context={} } = event;
-
+export async function effect({ params={}, context={} }) {
 	const { startTs, days, endDate, updateOperation='session.repeat' } = params;
 
 	assert(startTs, 'startTs is required');

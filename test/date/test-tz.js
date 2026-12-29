@@ -13,9 +13,9 @@ describe('time zone utilities', function() {
      * NOTE: if this is run on the east coast, it would fail if the util was incorrectly implemented
      */
     it('start of day time zone', function() {
-        const ts = new Date('11/27/2024 1:00').getTime();  // 1a EST; 11p MT
+        const ts = Date.UTC(2024, 10, 27, 6);  // 1a EST; 11p MT
         const startTs = tz.startOfDay(ts, TIME_ZONE).getTime();
-        const expected = new Date('11/26/2024 2:00').getTime();
+        const expected = Date.UTC(2024, 10, 26, 7);
 
         assert.strictEqual(startTs, expected, `${new Date(startTs).toLocaleString()} vs ${new Date(expected).toLocaleString()}`);
     })
