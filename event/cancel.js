@@ -277,7 +277,10 @@ export async function effect(event) {
 
 	target_.set('status', 'CANCELED');
 
-	if ($txn) $txn.next({ name: updateOperation, key: target_ });
+	if ($txn) {
+		const key = target_.snapshotPartial(['type', 'id']);
+		$txn.next({ name: updateOperation, key });
+	}
 
 	return target_;
 }

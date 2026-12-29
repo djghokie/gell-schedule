@@ -31,7 +31,10 @@ export async function effect(event) {
 	target_.set('recurringDays', days);
 	target_.set('recurringEndDate', endDate);
 
-	if ($txn) $txn.next({ name: updateOperation, key: target_, startTs, days, endDate });
+	if ($txn) {
+		const key = target_.snapshotPartial(['type', 'id']);
+		$txn.next({ name: updateOperation, key, startTs, days, endDate });
+	}
 
 	return target_;
 }

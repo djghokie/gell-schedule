@@ -4,7 +4,7 @@ import DependencyContainer from 'gell-dependency/container';
 import Store from 'gell-aws-dynamodb/mock/store.js';
 import { compile } from 'gell-domain/type/compiler';
 
-import * as queries from '../queries.js';
+import * as queries from '../dynamodb/queries.js';
 
 export const mochaGlobalSetup = z => {}
 export const mochaGlobalTeardown = z => {}
