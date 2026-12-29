@@ -25,7 +25,7 @@ import assert from 'node:assert';
 import _ from 'lodash';
 
 import * as recurring from './recurring.js';
-import * as scheduled from './scheduled.js';
+import * as scheduled from './resource/scheduled.js';
 
 /**
  * Return all scheduled sessions and repeating instances for a resource
